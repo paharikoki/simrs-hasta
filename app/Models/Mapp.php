@@ -553,10 +553,11 @@ class Mapp extends Model
 
 	public function menu_insert()
 	{
-		if ($this->request->getPost('txtParentID') != "") {
-			$parentid = trim($this->request->getPost('txtParentID'));
-		} else {
+		$rawParentid = $this->request->getPost('txtParentID');
+		if ($rawParentid === null || $rawParentid === '') {
 			$parentid = 0;
+		} else {
+			$parentid = trim($rawParentid);
 		}
 		$mainmenu1 = 0;
 		if ($this->request->getPost('selmainmenu')) : 
@@ -575,6 +576,7 @@ class Mapp extends Model
 			'CREATEDBY' => session()->get('idp'),
 			'LINKPAGE' => trim($this->request->getPost('txtlink')),
 			'TARGET' => trim($this->request->getPost('txttarget')),
+			'ICON' => trim($this->request->getPost('txticon') ?: 'fa-folder'),
 			'ISMAINMENU' => $mainmenu1,
 			'KODE_RM' => trim($this->request->getPost('txtkode_rm')),
 			'STATUSID' => 1
@@ -597,7 +599,8 @@ class Mapp extends Model
 
 	public function menu_upd($id)
 	{
-		$parentid = trim($this->request->getPost('txtParentID'));
+		$rawParentid = $this->request->getPost('txtParentID');
+		$parentid = ($rawParentid === null || $rawParentid === '') ? 0 : trim($rawParentid);
 		$mainmenu1 = 0;
 		if ($this->request->getPost('selmainmenu')) : 
 			foreach($this->request->getPost('selmainmenu') as $mainmenu){
@@ -613,6 +616,7 @@ class Mapp extends Model
 			'MODBY' => session()->get('idp'),
 			'LINKPAGE' => trim($this->request->getPost('txtlink')),
 			'TARGET' => trim($this->request->getPost('txttarget')),
+			'ICON' => trim($this->request->getPost('txticon') ?: 'fa-folder'),
 			'ISMAINMENU' => $mainmenu1,
 			'KODE_RM' => trim($this->request->getPost('txtkode_rm')),
 			'STATUSID' => 1

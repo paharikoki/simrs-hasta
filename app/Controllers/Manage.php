@@ -623,16 +623,19 @@ class Manage extends SimrsController
 	public function menu_save()
 	{
 		if ($this->request->getPost('save')) {
-			$id = trim($this->request->getPost('txtID'));
-			if ($id != '') {
-				$this->mapp->menu_upd($id);
-			} else {
-				$this->mapp->menu_insert();
+			try {
+				$id = trim($this->request->getPost('txtID'));
+				if ($id != '') {
+					$this->mapp->menu_upd($id);
+				} else {
+					$this->mapp->menu_insert();
+				}
+				return $this->response->setJSON(['success' => true, 'message' => 'save data success']);
+			} catch (\Exception $e) {
+				return $this->response->setJSON(['success' => false, 'message' => $e->getMessage()]);
 			}
-
-			session()->setFlashdata('msg', 'save data success');
-			return redirect()->to('/manage/menu');
 		}
+		return $this->response->setJSON(['success' => false, 'message' => 'Invalid request']);
 	}
 
 	public function menu_del()
@@ -694,7 +697,154 @@ class Manage extends SimrsController
 		$this->recursiveDelete($id);
 		return redirect()->to('/manage/menu');
 	}	
+	public function menu_del()
+	{
+		$menuid = 7;
+		if (session()->get('logged_in') == FALSE && !session()->get('idp')) {
+			return $this->response->setJSON(['success' => false, 'message' => 'Unauthorized']);
+		}
+
+		if (!$this->mapp->have_menu_access(session()->get('levelid'), $menuid)) {
+			return $this->response->setJSON(['success' => false, 'message' => 'Access denied']);
+		}
+
+		$id = $this->request->getPost('kode');
+		if ($id) {
+			$this->recursiveDelete($id);
+			return $this->response->setJSON(['success' => true, 'message' => 'Menu deleted']);
+		}
+		return $this->response->setJSON(['success' => false, 'message' => 'Invalid menu ID']);
+	}
 	//e : menu
+	//s: menu JSON API for drag-drop
+	public function menu_json()
+	{
+		$menuid = 7;
+		if (session()->get('logged_in') == FALSE && !session()->get('idp')) {
+			return $this->response->setJSON(['success' => false, 'message' => 'Unauthorized']);
+		}
+
+		if (!$this->mapp->have_menu_access(session()->get('levelid'), $menuid)) {
+			return $this->response->setJSON(['success' => false, 'message' => 'Access denied']);
+		}
+
+		$qmenu = $this->mapp->selectMenuAll();
+		$menuItems = $qmenu->getResult('array');
+
+		return $this->response->setJSON([
+			'success' => true,
+			'data' => $menuItems
+		]);
+	}
+
+	public function menu_get($id)
+	{
+		$menuid = 7;
+		if (session()->get('logged_in') == FALSE && !session()->get('idp')) {
+			return $this->response->setJSON(['success' => false, 'message' => 'Unauthorized']);
+		}
+
+		if (!$this->mapp->have_menu_access(session()->get('levelid'), $menuid)) {
+			return $this->response->setJSON(['success' => false, 'message' => 'Access denied']);
+		}
+
+		$qmenu = $this->mapp->selectMenu($id);
+		$menuItem = $qmenu->getResult('array');
+
+		if ($menuItem) {
+			return $this->response->setJSON(['success' => true, 'data' => $menuItem[0]]);
+		} else {
+			return $this->response->setJSON(['success' => false, 'message' => 'Menu not found']);
+		}
+	}
+
+	public function menu_reorder()
+	{
+		$menuid = 7;
+		if (session()->get('logged_in') == FALSE && !session()->get('idp')) {
+			return $this->response->setJSON(['success' => false, 'message' => 'Unauthorized']);
+		}
+
+		if (!$this->mapp->have_menu_access(session()->get('levelid'), $menuid)) {
+			return $this->response->setJSON(['success' => false, 'message' => 'Access denied']);
+		}
+
+		$items = $this->request->getJSON(true)['items'] ?? $this->request->getPost('items');
+		
+		if (!$items || !is_array($items)) {
+			return $this->response->setJSON(['success' => false, 'message' => 'Invalid data']);
+		}
+
+		// Update each item's parent and sequence
+		foreach ($items as $item) {
+			$id = $item['id'] ?? 0;
+			$parentId = $item['parent_id'] ?? 0;
+			$seq = $item['seq'] ?? 0;
+			
+			if ($id) {
+				$builder = $this->db->table('menu');
+				$builder->where('MENUID', $id);
+				$builder->update([
+					'PARENTID' => $parentId,
+					'SEQ' => $seq,
+					'MODDATE' => datenow(),
+					'MODBY' => session()->get('idp')
+				]);
+				
+				// Update lineage
+				if ($parentId != 0) {
+					$qparentlineage = $this->db->query("select LINEAGE from menu Where MENUID=" . $parentId);
+					$rparentlineage = $qparentlineage->getResult('array');
+					$vparentlineage = $rparentlineage[0]['LINEAGE'] . ',' . $id;
+				} else {
+					$vparentlineage = $parentId . ',' . $id;
+				}
+				$this->db->query("update menu set LINEAGE='" . $vparentlineage . "' Where MENUID=" . $id);
+			}
+		}
+
+		return $this->response->setJSON(['success' => true, 'message' => 'Menu order updated']);
+	}
+	//e : menu
+	//s: menu save/del
+	public function menu_save()
+	{
+		$menuid = 7;
+		if (session()->get('logged_in') == FALSE && !session()->get('idp')) {
+			return $this->response->setJSON(['success' => false, 'message' => 'Unauthorized']);
+		}
+		if (!$this->mapp->have_menu_access(session()->get('levelid'), $menuid)) {
+			return $this->response->setJSON(['success' => false, 'message' => 'Access denied']);
+		}
+		$id = trim($this->request->getPost('txtID') ?? '');
+		try {
+			if ($id !== '') {
+				$this->mapp->menu_upd($id);
+			} else {
+				$this->mapp->menu_insert();
+			}
+			return $this->response->setJSON(['success' => true, 'message' => 'Menu saved']);
+		} catch (\Exception $e) {
+			return $this->response->setJSON(['success' => false, 'message' => $e->getMessage()]);
+		}
+	}
+	public function menu_del()
+	{
+		$menuid = 7;
+		if (session()->get('logged_in') == FALSE && !session()->get('idp')) {
+			return $this->response->setJSON(['success' => false, 'message' => 'Unauthorized']);
+		}
+		if (!$this->mapp->have_menu_access(session()->get('levelid'), $menuid)) {
+			return $this->response->setJSON(['success' => false, 'message' => 'Access denied']);
+		}
+		$id = $this->request->getPost('kode');
+		if ($id) {
+			$this->recursiveDelete($id);
+			return $this->response->setJSON(['success' => true, 'message' => 'Menu deleted']);
+		}
+		return $this->response->setJSON(['success' => false, 'message' => 'Invalid menu ID']);
+	}
+	//e: menu save/del
 
 	//s: manage setting
 	public function setting()

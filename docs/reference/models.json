@@ -1,0 +1,1250 @@
+{
+ "Mapp.php": {
+  "table": null,
+  "pk": null,
+  "dbgroup": null,
+  "n_allowed": 0,
+  "n_methods": 254,
+  "methods": [
+   "__construct",
+   "record_check",
+   "record_count",
+   "users_auth",
+   "end_login",
+   "latest_login",
+   "insert_userlog",
+   "update_userlog",
+   "users_select",
+   "users_insert",
+   "users_upd",
+   "username_insert",
+   "username_upd",
+   "users_del",
+   "users_aktif",
+   "count_userlog",
+   "users_profesi",
+   "users_by_group",
+   "users_profesi_medis",
+   "profile_upd",
+   "password_upd",
+   "qgroups",
+   "groups_insert",
+   "groups_upd",
+   "groups_del",
+   "menu_by_group",
+   "menu_by_group_panel",
+   "qAllMenu",
+   "selectMenuAll",
+   "selectMenu",
+   "sMenu",
+   "qGetMenu",
+   "smenu_nomain",
+   "qNode",
+   "insertAccess",
+   "insertAccessMenu",
+   "groups_access_insert",
+   "getAccess",
+   "cekAccess",
+   "selectAccess"
+  ],
+  "conns": [
+   "db",
+   "dbantrian",
+   "dblogs"
+  ],
+  "lines": 3636
+ },
+ "Mdt.php": {
+  "table": null,
+  "pk": null,
+  "dbgroup": null,
+  "n_allowed": 0,
+  "n_methods": 37,
+  "methods": [
+   "__construct",
+   "get_dt",
+   "count_filtered",
+   "count_all",
+   "get_dt_join2",
+   "count_filtered_join2",
+   "count_all_join2",
+   "get_dt_emp",
+   "count_filtered_emp",
+   "count_all_emp",
+   "get_dt_dokter",
+   "count_filtered_dokter",
+   "count_all_dokter",
+   "get_dt_jadwaldokter",
+   "count_filtered_jadwaldokter",
+   "count_all_jadwaldokter",
+   "get_dt_perawat",
+   "count_filtered_perawat",
+   "count_all_perawat",
+   "get_dt_desa",
+   "count_filtered_desa",
+   "count_all_desa",
+   "get_dt_tarif",
+   "count_filtered_tarif",
+   "count_all_tarif",
+   "get_dt_default_tarif",
+   "count_filtered_default_tarif",
+   "count_all_default_tarif",
+   "get_dt_kamar",
+   "count_filtered_kamar",
+   "count_all_kamar",
+   "get_dt_nilairujukanlab",
+   "count_filtered_nilairujukanlab",
+   "count_all_nilairujukanlab",
+   "get_dt_ppk_rujukan",
+   "count_filtered_ppk_rujukan",
+   "count_all_ppk_rujukan"
+  ],
+  "conns": [
+   "db",
+   "dbfarmasi"
+  ],
+  "lines": 880
+ },
+ "Mdt_antrian.php": {
+  "table": null,
+  "pk": null,
+  "dbgroup": null,
+  "n_allowed": 0,
+  "n_methods": 65,
+  "methods": [
+   "__construct",
+   "get_dt",
+   "count_filtered",
+   "count_all",
+   "get_dt_join2",
+   "count_filtered_join2",
+   "count_all_join2",
+   "get_dt_emp",
+   "count_filtered_emp",
+   "count_all_emp",
+   "get_dt_desa",
+   "count_filtered_desa",
+   "count_all_desa",
+   "get_dt_tarif",
+   "count_filtered_tarif",
+   "count_all_tarif",
+   "get_dt_default_tarif",
+   "count_filtered_default_tarif",
+   "count_all_default_tarif",
+   "get_dt_kamar",
+   "count_filtered_kamar",
+   "count_all_kamar",
+   "get_dt_register",
+   "count_filtered_register",
+   "count_all_register",
+   "get_channel_display",
+   "antreanreservasi_insert",
+   "estimasi_klinik",
+   "cek_update",
+   "reservasi_insert",
+   "antrian_insert",
+   "antrian_max",
+   "antrian_cek_daftar",
+   "antrian_cek_daftar_left",
+   "antrian_code",
+   "panggil_pendaftaran",
+   "antrian_done_max",
+   "display_max_panggil",
+   "display_max_panggil_loket",
+   "log_antrian_insert"
+  ],
+  "conns": [
+   "db",
+   "dbantrian"
+  ],
+  "lines": 1605
+ },
+ "Mdt_farmasi.php": {
+  "table": null,
+  "pk": null,
+  "dbgroup": null,
+  "n_allowed": 0,
+  "n_methods": 61,
+  "methods": [
+   "__construct",
+   "get_dt",
+   "count_filtered",
+   "count_all",
+   "get_dt_join2",
+   "count_filtered_join2",
+   "count_all_join2",
+   "get_dt_penjualan_rajal",
+   "count_filtered_penjualan_rajal",
+   "count_all_penjualan_rajal",
+   "get_dt_penjualan_ranap",
+   "count_filtered_penjualan_ranap",
+   "count_all_penjualan_ranap",
+   "get_dt_opname",
+   "count_filtered_opname",
+   "count_all_opname",
+   "get_dt_permintaan_unit",
+   "count_filtered_permintaan_unit",
+   "count_all_permintaan_unit",
+   "get_dt_pemesanan_barang",
+   "count_filtered_pemesanan_barang",
+   "count_all_pemesanan_barang",
+   "get_dt_penerimaan_barang",
+   "count_filtered_penerimaan_barang",
+   "count_all_penerimaan_barang",
+   "get_dt_monitoring_stok",
+   "count_filtered_monitoring_stok",
+   "count_all_monitoring_stok",
+   "get_dt_monitoring_stok_detail",
+   "count_filtered_monitoring_stok_detail",
+   "count_all_monitoring_stok_detail",
+   "get_dt_laporan_penjualanbarang",
+   "count_filtered_laporan_penjualanbarang",
+   "count_all_laporan_penjualanbarang",
+   "get_dt_laporan_penjualankronis",
+   "count_filtered_laporan_penjualankronis",
+   "count_all_laporan_penjualankronis",
+   "get_dt_laporan_penjualannarkotika",
+   "count_filtered_laporan_penjualannarkotika",
+   "count_all_laporan_penjualannarkotika"
+  ],
+  "conns": [
+   "db",
+   "dbfarmasi"
+  ],
+  "lines": 2092
+ },
+ "Mdt_reg.php": {
+  "table": null,
+  "pk": null,
+  "dbgroup": null,
+  "n_allowed": 0,
+  "n_methods": 51,
+  "methods": [
+   "__construct",
+   "get_dt",
+   "count_filtered",
+   "count_all",
+   "get_dt_join2",
+   "count_filtered_join2",
+   "count_all_join2",
+   "get_dt_pasien",
+   "count_filtered_pasien",
+   "count_all_pasien",
+   "get_dt_rajal",
+   "count_filtered_rajal",
+   "count_all_rajal",
+   "get_dt_kunjungan",
+   "count_filtered_kunjungan",
+   "count_all_kunjungan",
+   "get_dt_kunjungan_dokter",
+   "count_filtered_kunjungan_dokter",
+   "count_all_kunjungan_dokter",
+   "get_dt_kunjungan_perawat",
+   "count_filtered_kunjungan_perawat",
+   "count_all_kunjungan_perawat",
+   "get_dt_orderranap",
+   "count_filtered_orderranap",
+   "count_all_orderranap",
+   "get_dt_billrajal",
+   "count_filtered_billrajal",
+   "count_all_billrajal",
+   "get_dt_deposit",
+   "count_filtered_deposit",
+   "count_all_deposit",
+   "_dt_query_cbgrajal",
+   "get_dt_cbgrajal",
+   "count_filtered_cbgrajal",
+   "count_all_cbgrajal",
+   "_dt_query_cbgranap",
+   "get_dt_cbgranap",
+   "count_filtered_cbgranap",
+   "count_all_cbgranap",
+   "get_dt_bill_nonpasien"
+  ],
+  "conns": [
+   "db",
+   "dbantrian",
+   "dbfarmasi"
+  ],
+  "lines": 1688
+ },
+ "Mfarmasi.php": {
+  "table": null,
+  "pk": null,
+  "dbgroup": null,
+  "n_allowed": 0,
+  "n_methods": 116,
+  "methods": [
+   "__construct",
+   "qkategoribarang",
+   "kategoribarang_insert",
+   "kategoribarang_upd",
+   "kategoribarang_del",
+   "qgolonganobat",
+   "golonganobat_insert",
+   "golonganobat_upd",
+   "golonganobat_del",
+   "qprodusenobat",
+   "produsenobat_insert",
+   "produsenobat_upd",
+   "produsenobat_del",
+   "qjenisbarang",
+   "jenisbarang_insert",
+   "jenisbarang_upd",
+   "jenisbarang_del",
+   "qvolumebarang",
+   "volume_insert",
+   "volume_upd",
+   "volume_del",
+   "qcarabayar",
+   "qsatuan_obat",
+   "satuanobat_insert",
+   "satuanobat_upd",
+   "satuanobat_del",
+   "qgroup_obat",
+   "groupobat_insert",
+   "groupobat_upd",
+   "groupobat_del",
+   "qdepo",
+   "qdepo_where",
+   "depo_insert",
+   "depo_upd",
+   "depo_del",
+   "qsupplier",
+   "supplier_insert",
+   "supplier_upd",
+   "supplier_del",
+   "qkelompok_terapi_obat"
+  ],
+  "conns": [
+   "db",
+   "dbfarmasi"
+  ],
+  "lines": 4527
+ },
+ "Mklaim.php": {
+  "table": "t_klaim",
+  "pk": null,
+  "dbgroup": null,
+  "n_allowed": 0,
+  "n_methods": 25,
+  "methods": [
+   "__construct",
+   "getDataRawat",
+   "getKlaim",
+   "insertKlaim",
+   "updateKlaim",
+   "getIDRG",
+   "getINACBG",
+   "insertUpload",
+   "updateUpload",
+   "downloadUpload",
+   "listUpload",
+   "getUpload",
+   "_dt_query_cbgrajal",
+   "get_dt_cbgrajal",
+   "count_filtered_cbgrajal",
+   "count_all_cbgrajal",
+   "_dt_query_cbgranap",
+   "get_dt_cbgranap",
+   "count_filtered_cbgranap",
+   "count_all_cbgranap",
+   "getLaborat",
+   "getRadiologi",
+   "getOperasi",
+   "getNIK",
+   "tarifObat"
+  ],
+  "conns": [
+   "db",
+   "dbfarmasi"
+  ],
+  "lines": 517
+ },
+ "Mlap.php": {
+  "table": null,
+  "pk": null,
+  "dbgroup": null,
+  "n_allowed": 0,
+  "n_methods": 18,
+  "methods": [
+   "__construct",
+   "get_dt_mpp",
+   "count_filtered_mpp",
+   "count_all_mpp",
+   "get_dt_pengunjung",
+   "count_filtered_pengunjung",
+   "count_all_pengunjung",
+   "get_dt_kunjungan",
+   "count_filtered_kunjungan",
+   "count_all_kunjungan",
+   "get_dt_diagnosatindakan",
+   "count_filtered_diagnosatindakan",
+   "count_all_diagnosatindakan",
+   "lap_kunjungan_rajal",
+   "lap_kunjungan_diagnosa",
+   "get_dt_rujukan",
+   "count_filtered_rujukan",
+   "count_all_rujukan"
+  ],
+  "conns": [
+   "db",
+   "dbantrian",
+   "dblogs"
+  ],
+  "lines": 606
+ },
+ "Mok.php": {
+  "table": null,
+  "pk": null,
+  "dbgroup": null,
+  "n_allowed": 0,
+  "n_methods": 30,
+  "methods": [
+   "__construct",
+   "qkamar_ok",
+   "get_dt_orderok_rajal",
+   "count_filtered_orderok_rajal",
+   "count_all_orderok_rajal",
+   "get_dt_ok_rajal",
+   "count_filtered_ok_rajal",
+   "count_all_ok_rajal",
+   "get_dt_orderok",
+   "count_filtered_orderok",
+   "count_all_orderok",
+   "get_dt_ok",
+   "count_filtered_ok",
+   "count_all_ok",
+   "get_order_ok",
+   "get_no_antrian_ok",
+   "ins_no_antrian_ok",
+   "upd_no_antrian_ok",
+   "get_pasien_bykunjungan_ok",
+   "qoperasi",
+   "get_operasi",
+   "get_operasi_1",
+   "get_operasi_join",
+   "qlaporan_operasi",
+   "get_laporan_operasi",
+   "get_laporan_operasi_1",
+   "batal_laporan_ok_del",
+   "qasmedis_prasedasi",
+   "qasmedis_by_daftarxpasien",
+   "save_prainduksi"
+  ],
+  "conns": [
+   "db",
+   "dbantrian",
+   "dblogs"
+  ],
+  "lines": 609
+ },
+ "Mpenunjang.php": {
+  "table": null,
+  "pk": null,
+  "dbgroup": null,
+  "n_allowed": 0,
+  "n_methods": 90,
+  "methods": [
+   "__construct",
+   "jenistarif_lab",
+   "alltarif_lab",
+   "gettarif_lab",
+   "list_order_lab",
+   "pasien_order_lab",
+   "order_lab_insert",
+   "order_lab_insert_pendaftaran",
+   "save_add_orderlab",
+   "order_lab_del",
+   "list_all_orderlab",
+   "get_dt_laporan_lab",
+   "count_filtered_laporan_lab",
+   "count_all_laporan_lab",
+   "list_all_pemeriksaanlab",
+   "pasien_pemeriksaan_lab",
+   "list_uploadlab",
+   "save_hasil_lab",
+   "qhasil_lab",
+   "qhasil_lab_list",
+   "qhasil_lab_header",
+   "qhasil_lab_detail",
+   "get_hasil_lab_px",
+   "list_uploadpa",
+   "list_uploadpa_sito",
+   "list_uploadpa_histo",
+   "jenistarifpa",
+   "orderpa_del",
+   "alltarif_pasito",
+   "gettarifpa_sito",
+   "list_orderpa_sito",
+   "pasien_order_pasito",
+   "orderpa_sito_insert",
+   "order_pa_insert_pendaftaran",
+   "save_add_orderpasito",
+   "list_all_orderpa_sito",
+   "list_all_pemeriksaanpa_sito",
+   "pasien_pemeriksaan_pasito",
+   "save_hasil_pasito",
+   "qhasil_pa"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 1424
+ },
+ "Mrajal.php": {
+  "table": null,
+  "pk": null,
+  "dbgroup": null,
+  "n_allowed": 0,
+  "n_methods": 99,
+  "methods": [
+   "__construct",
+   "get_pasien_bykunjungan",
+   "get_pasien_bykunjungan_1",
+   "get_pasien_byreservasi",
+   "dokter_x_diagnosis",
+   "dokter_x_diagnosis_lanjutan",
+   "cek_diagnosaterapi",
+   "perawat_x_diagnosis",
+   "cek_diagnosakep",
+   "qdiag_images",
+   "get_img_anno",
+   "update_printcounter_asesmen",
+   "asmedis",
+   "asmedis_1",
+   "asmedis_gd_lanjutan",
+   "asmedis_latest",
+   "asmedis_for_sharing_data",
+   "asmedis_print_counter",
+   "asperawat",
+   "asperawat_latest",
+   "asperawat_print_counter",
+   "asperawat_for_sharing_data",
+   "triase_for_sharing_data",
+   "get_diagnosakep",
+   "get_diagnosakeb",
+   "asbidan",
+   "asbidan_for_sharing_data",
+   "terapi_obat",
+   "terapi_obat_racikan",
+   "terapi_obat1",
+   "terapi_obat_racikan1",
+   "terapi_obat2",
+   "terapi_obat_racikan2",
+   "terapi_obat3",
+   "terapi_obat_racikan3",
+   "terapi_obat_group",
+   "terapi_obat_racikan_group",
+   "terapi_obat_group_union",
+   "tpl_obat_racikan_group",
+   "tpl_obat_racikan"
+  ],
+  "conns": [
+   "db",
+   "dbfarmasi",
+   "dblogs"
+  ],
+  "lines": 1060
+ },
+ "Mranap.php": {
+  "table": null,
+  "pk": null,
+  "dbgroup": null,
+  "n_allowed": 0,
+  "n_methods": 52,
+  "methods": [
+   "__construct",
+   "get_pasien_ranap",
+   "get_pasien_ranap_1",
+   "get_pasien_ranap_2",
+   "qstatusmasukranap",
+   "qstatuskeluarranap",
+   "qstatuskeluarranap_1",
+   "cek_isi_nott",
+   "get_dt_ranap",
+   "count_filtered_ranap",
+   "count_all_ranap",
+   "get_ews",
+   "del_ttv",
+   "get_resume_pulang",
+   "update_printcounter_asesmen",
+   "asmedis",
+   "dokter_x_diagnosis",
+   "asmedis_ranap_for_sharing_data",
+   "get_img_anno",
+   "asmedis_print_counter",
+   "asperawat_print_counter",
+   "qget_alergi_ranap",
+   "get_status_lokalis",
+   "asperawat",
+   "perawat_x_diagnosis",
+   "asperawat_for_sharing_data",
+   "qdischarge_planning",
+   "del_discharge",
+   "qimplementasi_kep",
+   "del_implementasi_kep",
+   "qimplementasi_keb",
+   "del_implementasi_keb",
+   "asbidan",
+   "asbidan_for_sharing_data",
+   "qterapi_wicara",
+   "perawat_terapi_wicara",
+   "qokupasi_terapi",
+   "perawat_okupasi_terapi",
+   "konsul_dokter",
+   "konsul_dokter_all"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 711
+ },
+ "Mreg.php": {
+  "table": null,
+  "pk": null,
+  "dbgroup": null,
+  "n_allowed": 0,
+  "n_methods": 38,
+  "methods": [
+   "__construct",
+   "pasien_max_nomr",
+   "pasien_max_id",
+   "pasien_nomr",
+   "qpasien",
+   "daftar_max_id",
+   "daftar_max_id2",
+   "daftar_max_id3",
+   "daftar_get",
+   "daftar_get2",
+   "pendaftaran_x_usernip",
+   "norawat_max",
+   "qpendaftaran_x_pasien",
+   "hitung_billing",
+   "upd_total_billing",
+   "qbillrajal",
+   "qbillrajal_1",
+   "qbillrajal_status",
+   "qbillrajal_status",
+   "qbillrajal_all_status",
+   "billing_trx_lunas",
+   "billing_trx_batal",
+   "qbillranap",
+   "qbillranap_by_group",
+   "qbillranap_by_group_1",
+   "qbillranap_akomodasi",
+   "qbillranap_by_group_lain",
+   "qhutangpasien",
+   "qhutangpasien_by_idpasien",
+   "hutangpasien_insert",
+   "hutangpasien_upd",
+   "hutangpasien_del",
+   "qhutangpasien_total",
+   "qtotal_bill_farmasi",
+   "cbg_tarif_pelayanan",
+   "qbill_lainnya",
+   "qbill_lainnya_detail",
+   "qbill_lainnya_detail"
+  ],
+  "conns": [
+   "db",
+   "dbfarmasi"
+  ],
+  "lines": 405
+ },
+ "Mrekammedis.php": {
+  "table": null,
+  "pk": null,
+  "dbgroup": null,
+  "n_allowed": 0,
+  "n_methods": 14,
+  "methods": [
+   "__construct",
+   "get_dt_pengunjung",
+   "count_filtered_pengunjung",
+   "count_all_pengunjung",
+   "get_dt_kunjungan",
+   "count_filtered_kunjungan",
+   "count_all_kunjungan",
+   "get_dt_ranap",
+   "count_filtered_ranap",
+   "count_all_ranap",
+   "qstatusmasukranap",
+   "qstatuskeluarranap",
+   "getRekapPoliCaraBayar",
+   "getRekapPoliCaraBayarRanap"
+  ],
+  "conns": [
+   "db",
+   "dbantrian",
+   "dblogs"
+  ],
+  "lines": 577
+ },
+ "Mrekammedisaa.php": {
+  "table": null,
+  "pk": null,
+  "dbgroup": null,
+  "n_allowed": 0,
+  "n_methods": 14,
+  "methods": [
+   "__construct",
+   "get_dt_pengunjung",
+   "count_filtered_pengunjung",
+   "count_all_pengunjung",
+   "get_dt_kunjungan",
+   "count_filtered_kunjungan",
+   "count_all_kunjungan",
+   "get_dt_ranap",
+   "count_filtered_ranap",
+   "count_all_ranap",
+   "qstatusmasukranap",
+   "qstatuskeluarranap",
+   "getRekapPoliCaraBayar",
+   "get_laporan_ringkas_carabayar"
+  ],
+  "conns": [
+   "db",
+   "dbantrian"
+  ],
+  "lines": 625
+ },
+ "Mvclaim.php": {
+  "table": null,
+  "pk": null,
+  "dbgroup": null,
+  "n_allowed": 0,
+  "n_methods": 0,
+  "methods": [],
+  "conns": [],
+  "lines": 8
+ },
+ "Table/BarangModel.php": {
+  "table": "f_barang",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 5,
+  "n_methods": 1,
+  "methods": [
+   "__construct"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 18
+ },
+ "Table/BillingObat.php": {
+  "table": "t_billing_obat",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "getUsersNotIn"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 36
+ },
+ "Table/BillingObatDetail.php": {
+  "table": "t_billing_obat_detail",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "getDetailObat"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 46
+ },
+ "Table/Depo.php": {
+  "table": "f_depo",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "getUsersNotIn"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 36
+ },
+ "Table/DepoStok.php": {
+  "table": "f_depo_stok",
+  "pk": null,
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 1,
+  "methods": [
+   "__construct"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 20
+ },
+ "Table/DiagnosaModel.php": {
+  "table": "icd10",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 1,
+  "methods": [
+   "__construct"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 27
+ },
+ "Table/DokterModel.php": {
+  "table": "v_alldokter",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 1,
+  "methods": [
+   "__construct"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 26
+ },
+ "Table/EmployeeModel.php": {
+  "table": "employees",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 1,
+  "methods": [
+   "__construct"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 27
+ },
+ "Table/KartuStokBarang.php": {
+  "table": "t_kartu_stok_barang",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 8,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "get_data"
+  ],
+  "conns": [
+   "db",
+   "dbfarmasi"
+  ],
+  "lines": 57
+ },
+ "Table/KartuStokModel.php": {
+  "table": "t_kartu_stok",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 10,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "get_data"
+  ],
+  "conns": [
+   "db",
+   "dbfarmasi"
+  ],
+  "lines": 58
+ },
+ "Table/MutasiStok.php": {
+  "table": "t_mutasi_stok",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 6,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "getMutasiStokWithDepo"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 35
+ },
+ "Table/MutasiStokDetail.php": {
+  "table": "t_mutasi_stok_detail",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 0,
+  "n_methods": 1,
+  "methods": [
+   "__construct"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 25
+ },
+ "Table/ObatDetail.php": {
+  "table": "f_obat_detail",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "getUsersNotIn"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 36
+ },
+ "Table/ObatModel.php": {
+  "table": "f_obat",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 1,
+  "methods": [
+   "__construct"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 21
+ },
+ "Table/Opname.php": {
+  "table": "t_opname",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "getUsersNotIn"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 33
+ },
+ "Table/OpnameDetail.php": {
+  "table": "t_opname_detail",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "getUsersNotIn"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 33
+ },
+ "Table/OpnameDetailNonFarmasi.php": {
+  "table": "t_opname_nonfarmasi_detail",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 1,
+  "methods": [
+   "__construct"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 28
+ },
+ "Table/OpnameNonFarmasi.php": {
+  "table": "t_opname_nonfarmasi",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 1,
+  "methods": [
+   "__construct"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 28
+ },
+ "Table/Pembelian.php": {
+  "table": "t_pembelian_obat",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "getUsersNotIn"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 36
+ },
+ "Table/PembelianDetail.php": {
+  "table": "t_pembelian_obat_detail",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "getUsersNotIn"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 36
+ },
+ "Table/PembelianDetailRetur.php": {
+  "table": "t_pembelian_retur_obat_detail",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "getUsersNotIn"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 35
+ },
+ "Table/PendaftaranModel.php": {
+  "table": "t_pendaftaran",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "get_pasien_ranap"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 49
+ },
+ "Table/PengajuanBarang.php": {
+  "table": "t_pengajuan_barang",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 1,
+  "methods": [
+   "__construct"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 28
+ },
+ "Table/PengajuanDetailBarang.php": {
+  "table": "t_pengajuan_barang_detail",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 1,
+  "methods": [
+   "__construct"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 28
+ },
+ "Table/PermintaanUnit.php": {
+  "table": "t_permintaan_unit",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 1,
+  "methods": [
+   "__construct"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 28
+ },
+ "Table/PermintaanUnitDetail.php": {
+  "table": "t_permintaan_unit_detail",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 1,
+  "methods": [
+   "__construct"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 28
+ },
+ "Table/PolyModel.php": {
+  "table": "m_poly",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 1,
+  "methods": [
+   "__construct"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 26
+ },
+ "Table/ProsedurModel.php": {
+  "table": "icd9",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 1,
+  "methods": [
+   "__construct"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 27
+ },
+ "Table/ReturObat.php": {
+  "table": "t_retur_obat",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "getUsersNotIn"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 36
+ },
+ "Table/ReturObatDetail.php": {
+  "table": "t_retur_obat_detail",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "getUsersNotIn"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 36
+ },
+ "Table/RuangModel.php": {
+  "table": "m_ruang",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 3,
+  "methods": [
+   "__construct",
+   "getRoomsWithBeds",
+   "getRoomWithBeds"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 145
+ },
+ "Table/Supplier.php": {
+  "table": "f_supplier",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "getUsersNotIn"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 36
+ },
+ "Table/TerapiObat.php": {
+  "table": "t_terapi_obat",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "getUsersNotIn"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 31
+ },
+ "Table/TerapiObatFarmasi.php": {
+  "table": "t_terapi_obat",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "getUsersNotIn"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 35
+ },
+ "Table/TerapiObatRacikan.php": {
+  "table": "t_terapi_obat_racikan",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "getUsersNotIn"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 31
+ },
+ "Table/TerapiObatRacikanFarmasi.php": {
+  "table": "t_terapi_obat_racikan",
+  "pk": "ID",
+  "dbgroup": null,
+  "n_allowed": 1,
+  "n_methods": 2,
+  "methods": [
+   "__construct",
+   "getUsersNotIn"
+  ],
+  "conns": [
+   "db"
+  ],
+  "lines": 35
+ }
+}

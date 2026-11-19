@@ -1,0 +1,187 @@
+<?= $this->extend('tpl/main') ?>
+<?= $this->section('content') ?>
+<?php
+use App\Helpers\BpjsHelper;
+
+$helper = new BpjsHelper();
+?>
+<section class="content">
+    <div class="card">
+        <a href="<?= base_url('farmasilogistik/form_pemesananbarang'); ?>" class="btn btn-info btn-xs"><i class="fa fa-plus"></i> Buat Pesanan Barang</a>
+    </div>
+</section>
+<section class="content">
+    <div class="card card-outline card-info">
+        <div class="card-header">
+            <h3 class="card-title">Data</h3>
+
+            <?= card_element() ?>
+        </div>
+        <div class="card-body">
+            <form role="form" name="myform1" id="myform1" method="post">
+                <div class="row match-height pb-2">
+                    <div class="col-lg-3 col-md-3"><?= text_date('txttgl_dari', date('d-m-Y'), '20', '', '[Tgl Permintaan Dari]') ?></div>
+                    <div class="col-lg-3 col-md-3"><?= text_date('txttgl_sampai', date('d-m-Y'), '20', '', '[Tgl Permintaan Sampai]') ?></div>
+                    <div class="col-lg-2 col-md-2"><?= $helper->select_keyval('selstatus', '', $helper->status_pemesanan(), '', 'Status') ?></div>
+                    <div class="col-lg-2 col-md-2"><?= btn_filter_small() ?></div>
+                </div>
+            </form>
+            <table id="listdata" class="table table-bordered table-striped table-hover" width="100%">
+                <thead class="bg-gradient-cyan">
+                    <tr>
+                        <th width="8%">No</th>
+                        <th>KODE</th>
+                        <th>SUPPLIER</th>
+                        <th>TGL DIBUAT</th>
+                        <th>CATATAN</th>
+                        <th>STATUS</th>
+                        <th>SUBMITTED BY</th>
+                        <th width="20%">Action</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot class="bg-gradient-cyan">
+                    <tr>
+                        <th width="8%">No</th>
+                        <th>KODE TRX</th>
+                        <th>SUPPLIER</th>
+                        <th>TGL DIBUAT</th>
+                        <th>CATATAN</th>
+                        <th>STATUS</th>
+                        <th>SUBMITTED BY</th>
+                        <th width="20%">Action</th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</section>
+<?= $this->endSection() ?>
+
+<?= $this->section('add_script') ?>
+<script type="text/javascript">
+$(document).ready(function() {
+    let status = $('#status').val();
+    let message = $('#message').val();
+    if(status !== '' && status !== undefined) {
+        if(status == 1) toastr.success(message);
+        else toastr.error(message);
+    }
+    $("#txttgl_dari").datepicker({
+        changeMonth: true,
+        changeYear: true,
+        dateFormat: "dd-mm-yy", 
+        yearRange: "-1:+0",
+        defaultDate: "+1w",
+        changeMonth: true,
+        numberOfMonths: 1,
+        onClose: function( selectedDate ) {
+            $("#txttgl_sampai").datepicker( "option", "minDate", selectedDate );
+        }
+    });
+    $("#txttgl_sampai").datepicker({
+        changeMonth: true,
+        changeYear: true,
+        dateFormat: "dd-mm-yy", 
+        yearRange: "-1:+0",
+        defaultDate: "+1w",
+        changeMonth: true,
+        numberOfMonths: 1,
+        onClose: function( selectedDate ) {
+            $("#txttgl_dari").datepicker( "option", "maxDate", selectedDate );
+        }
+    });
+    let otable = $("#listdata").DataTable({
+        dom: '<"container-fluid"<"row"<"col"l><"col"B><"col"f>>>rt<"container-fluid"<"row"<"col"i><"col"p>>>',
+        "processing": true,
+        "serverSide": true,
+        "responsive": true,  
+        "autoWidth": false,
+        orderCellsTop: "true",
+        fixedHeader: "true",
+        select: "true",
+        buttons: [
+        {
+            extend: 'collection',
+            text: 'Export',
+            className: 'btn-primary btn-xs',
+            buttons: ['copyHtml5', 'excelHtml5', 'csvHtml5', 'pdfHtml5']
+        },
+        {
+            text: 'Select all',
+            className: 'btn btn-xs',
+            action: function() {
+                otable.rows().select();
+            }
+        },
+        {
+            text: 'Select none',
+            className: 'btn btn-xs btn-default',
+            action: function() {
+            otable.rows().deselect();
+            }
+        },
+        {
+        extend: 'colvis',
+        text : 'ColVis',
+        className: 'btn btn-xs btn-primary'
+        }
+        ],
+        "ajax": {
+            "url": "<?=base_url('farmasilogistik/pemesananbarang_getdata')?>",
+            "type": "POST",
+            "data": function ( data ) {
+                data.tgldari= $('#txttgl_dari').val();
+                data.tglsampai = $('#txttgl_sampai').val();
+                data.status = $('#selstatus').val();
+            },
+            "dataType": "json"
+        },
+        "order": [[1, "desc"]],
+        "lengthMenu": [[15, 30, 50, -1], [15, 30, 50, "All"]],
+        "columnDefs": [
+        {
+            "targets": [0],
+            "searchable": false,
+            "orderable": false,
+            "visible": true
+        },  {
+            "targets": [7],
+            "searchable": false,
+            "orderable": false
+        }],
+        "initComplete": function(){ 
+            $("#listdata").show(); 
+        }
+    });
+    
+    otable.buttons().container().appendTo('#listdata_wrapper .col-sm-6:eq(0)' );
+    
+    $('#btn-filter,#btnreload').on('click',function(){ 
+        otable.draw();
+    });
+
+    let searchWait = 0;
+    let searchWaitInterval;
+    $('.dataTables_filter input')
+    .unbind() // leave empty here
+    .bind('input', function(e){ //leave input
+        let item = $(this);
+        searchWait = 0;
+        if(!searchWaitInterval) searchWaitInterval = setInterval(function(){
+            if(searchWait >= 3){
+                clearInterval(searchWaitInterval);
+                searchWaitInterval = '';
+                searchTerm = $(item).val();
+                otable.search(searchTerm).draw(); // change to new api
+                searchWait = 0;
+            }
+            searchWait++;
+        },200);
+    });
+    $('#listdata tbody').on('click', '#btndetail', function () {
+        popUp('<?=base_url()?>farmasilogistik/pemesananbarang_detail?id=' + $(this).attr('data-id'));
+    })
+}); /* e: doc ready */
+</script>
+<?= $this->endSection() ?>

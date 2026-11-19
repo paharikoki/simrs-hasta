@@ -1,0 +1,1190 @@
+{
+ "esirs_rshasta": [
+  {
+   "table": "apps",
+   "rows": 0
+  },
+  {
+   "table": "app_setting",
+   "rows": 0
+  },
+  {
+   "table": "askeb_diagnosis",
+   "rows": 10
+  },
+  {
+   "table": "askeb_imp_edukasi",
+   "rows": 52
+  },
+  {
+   "table": "askeb_imp_kolaborasi",
+   "rows": 24
+  },
+  {
+   "table": "askeb_imp_observasi",
+   "rows": 48
+  },
+  {
+   "table": "askeb_imp_terapi",
+   "rows": 43
+  },
+  {
+   "table": "askeb_int_edukasi",
+   "rows": 52
+  },
+  {
+   "table": "askeb_int_kolaborasi",
+   "rows": 24
+  },
+  {
+   "table": "askeb_int_observasi",
+   "rows": 48
+  },
+  {
+   "table": "askeb_int_terapi",
+   "rows": 43
+  },
+  {
+   "table": "askeb_kriteria_hasil",
+   "rows": 41
+  },
+  {
+   "table": "askeb_luaran",
+   "rows": 10
+  },
+  {
+   "table": "askeb_penanda",
+   "rows": 137
+  },
+  {
+   "table": "askeb_penyebab",
+   "rows": 32
+  },
+  {
+   "table": "askep_diagnosis",
+   "rows": 78
+  },
+  {
+   "table": "askep_imp_edukasi",
+   "rows": 365
+  },
+  {
+   "table": "askep_imp_kolaborasi",
+   "rows": 120
+  },
+  {
+   "table": "askep_imp_observasi",
+   "rows": 497
+  },
+  {
+   "table": "askep_imp_terapi",
+   "rows": 586
+  },
+  {
+   "table": "askep_int_edukasi",
+   "rows": 367
+  },
+  {
+   "table": "askep_int_kolaborasi",
+   "rows": 119
+  },
+  {
+   "table": "askep_int_observasi",
+   "rows": 499
+  },
+  {
+   "table": "askep_int_terapi",
+   "rows": 459
+  },
+  {
+   "table": "askep_kategori",
+   "rows": 13
+  },
+  {
+   "table": "askep_kriteria_hasil",
+   "rows": 991
+  },
+  {
+   "table": "askep_luaran",
+   "rows": 78
+  },
+  {
+   "table": "askep_penanda",
+   "rows": 642
+  },
+  {
+   "table": "askep_penyebab",
+   "rows": 804
+  },
+  {
+   "table": "departments",
+   "rows": 63
+  },
+  {
+   "table": "division",
+   "rows": 6
+  },
+  {
+   "table": "employees",
+   "rows": 285
+  },
+  {
+   "table": "f_template_obat",
+   "rows": 2
+  },
+  {
+   "table": "h_diklat_pegawai",
+   "rows": 3
+  },
+  {
+   "table": "h_izinprofesi_pegawai",
+   "rows": 381
+  },
+  {
+   "table": "h_jabatan_pegawai",
+   "rows": 270
+  },
+  {
+   "table": "h_kontrak_pegawai",
+   "rows": 3
+  },
+  {
+   "table": "h_pekerjaan_pegawai",
+   "rows": 3
+  },
+  {
+   "table": "h_pendidikan_pegawai",
+   "rows": 115
+  },
+  {
+   "table": "icd10",
+   "rows": 41860
+  },
+  {
+   "table": "icd9",
+   "rows": 5641
+  },
+  {
+   "table": "jenis_layanan",
+   "rows": 8
+  },
+  {
+   "table": "jobs",
+   "rows": 44
+  },
+  {
+   "table": "level_x_menu",
+   "rows": 3155
+  },
+  {
+   "table": "log_billing_detail",
+   "rows": 3
+  },
+  {
+   "table": "menu",
+   "rows": 534
+  },
+  {
+   "table": "menu_copy2",
+   "rows": 533
+  },
+  {
+   "table": "m_carabayar",
+   "rows": 25
+  },
+  {
+   "table": "m_cob",
+   "rows": 56
+  },
+  {
+   "table": "m_dasarrujuk",
+   "rows": 3
+  },
+  {
+   "table": "m_default_tarif",
+   "rows": 63
+  },
+  {
+   "table": "m_detail_kapasitas_klinik",
+   "rows": 0
+  },
+  {
+   "table": "m_dokter",
+   "rows": 2
+  },
+  {
+   "table": "m_faskes",
+   "rows": 1394
+  },
+  {
+   "table": "m_hubungan_keluarga",
+   "rows": 43
+  },
+  {
+   "table": "m_idrg",
+   "rows": 46107
+  },
+  {
+   "table": "m_inacbg",
+   "rows": 22995
+  },
+  {
+   "table": "m_jadwal_dokter",
+   "rows": 434
+  },
+  {
+   "table": "m_jenis_faskes",
+   "rows": 23
+  },
+  {
+   "table": "m_jenis_usia",
+   "rows": 0
+  },
+  {
+   "table": "m_kecamatan",
+   "rows": 7216
+  },
+  {
+   "table": "m_kelas",
+   "rows": 10
+  },
+  {
+   "table": "m_kelas_x_komponen_tarif",
+   "rows": 7790
+  },
+  {
+   "table": "m_kelompok_pasien",
+   "rows": 3
+  },
+  {
+   "table": "m_kelompok_tarif",
+   "rows": 32
+  },
+  {
+   "table": "m_kelompok_tarif_eklaim",
+   "rows": 20
+  },
+  {
+   "table": "m_kelurahan",
+   "rows": 80485
+  },
+  {
+   "table": "m_ketenagaan",
+   "rows": 12
+  },
+  {
+   "table": "m_kodeform",
+   "rows": 55
+  },
+  {
+   "table": "m_komponen_tarif",
+   "rows": 28
+  },
+  {
+   "table": "m_kota",
+   "rows": 517
+  },
+  {
+   "table": "m_kualifikasi_pendidikan",
+   "rows": 174
+  },
+  {
+   "table": "m_laborat_loinc",
+   "rows": 33
+  },
+  {
+   "table": "m_lab_kelompok",
+   "rows": 25
+  },
+  {
+   "table": "m_lab_nilairujukan",
+   "rows": 170
+  },
+  {
+   "table": "m_lab_nilairujukan_detail",
+   "rows": 236
+  },
+  {
+   "table": "m_link_asesmen",
+   "rows": 31
+  },
+  {
+   "table": "m_nobill",
+   "rows": 0
+  },
+  {
+   "table": "m_no_suratkontrol",
+   "rows": 83
+  },
+  {
+   "table": "m_no_suratpengantar_ranap",
+   "rows": 934
+  },
+  {
+   "table": "m_obat_kfa",
+   "rows": 6
+  },
+  {
+   "table": "m_pasien",
+   "rows": 83865
+  },
+  {
+   "table": "m_pasien_aps",
+   "rows": 0
+  },
+  {
+   "table": "m_pasien_latest",
+   "rows": 87371
+  },
+  {
+   "table": "m_pasien_new",
+   "rows": 88784
+  },
+  {
+   "table": "m_pekerjaan",
+   "rows": 67
+  },
+  {
+   "table": "m_pendidikan",
+   "rows": 12
+  },
+  {
+   "table": "m_perawat",
+   "rows": 0
+  },
+  {
+   "table": "m_poly",
+   "rows": 23
+  },
+  {
+   "table": "m_provinsi",
+   "rows": 38
+  },
+  {
+   "table": "m_radiologi_loinc",
+   "rows": 2
+  },
+  {
+   "table": "m_radiologi_template",
+   "rows": 166
+  },
+  {
+   "table": "m_ruang",
+   "rows": 13
+  },
+  {
+   "table": "m_ruang_copy1",
+   "rows": 12
+  },
+  {
+   "table": "m_ruang_tempat_tidur",
+   "rows": 94
+  },
+  {
+   "table": "m_ruang_tempat_tidur_copy1",
+   "rows": 82
+  },
+  {
+   "table": "m_sk_tarif",
+   "rows": 7
+  },
+  {
+   "table": "m_statuskeluar",
+   "rows": 13
+  },
+  {
+   "table": "m_status_keluarranap",
+   "rows": 10
+  },
+  {
+   "table": "m_status_masukranap",
+   "rows": 7
+  },
+  {
+   "table": "m_status_pegawai",
+   "rows": 4
+  },
+  {
+   "table": "m_tarif",
+   "rows": 1455
+  },
+  {
+   "table": "m_tarif_detail",
+   "rows": 2875
+  },
+  {
+   "table": "m_tipe_faskes",
+   "rows": 35
+  },
+  {
+   "table": "m_ttd_pasien",
+   "rows": 1314
+  },
+  {
+   "table": "no_penunjang",
+   "rows": 0
+  },
+  {
+   "table": "orderlab_view",
+   "rows": null
+  },
+  {
+   "table": "profesi",
+   "rows": 14
+  },
+  {
+   "table": "res_cbg",
+   "rows": 0
+  },
+  {
+   "table": "res_cbg_ranap",
+   "rows": 0
+  },
+  {
+   "table": "r_sensus_ranap",
+   "rows": 0
+  },
+  {
+   "table": "r_sensus_ranap_detail",
+   "rows": 0
+  },
+  {
+   "table": "setting_bridging",
+   "rows": 15
+  },
+  {
+   "table": "test",
+   "rows": 3
+  },
+  {
+   "table": "tmplab_view",
+   "rows": null
+  },
+  {
+   "table": "tmp_cartbayar",
+   "rows": 38
+  },
+  {
+   "table": "tmp_cartorderlab",
+   "rows": 11547
+  },
+  {
+   "table": "tmp_cartorderpa",
+   "rows": 571
+  },
+  {
+   "table": "tmp_cartorderrad",
+   "rows": 2140
+  },
+  {
+   "table": "t_admission",
+   "rows": 1051
+  },
+  {
+   "table": "t_asuhan_gizi",
+   "rows": 964
+  },
+  {
+   "table": "t_billing",
+   "rows": 12948
+  },
+  {
+   "table": "t_billing_detail",
+   "rows": 65332
+  },
+  {
+   "table": "t_billing_detail_copy1",
+   "rows": 50810
+  },
+  {
+   "table": "t_billing_detail_lain",
+   "rows": 243
+  },
+  {
+   "table": "t_billing_lain",
+   "rows": 237
+  },
+  {
+   "table": "t_cppt_ranap",
+   "rows": 12714
+  },
+  {
+   "table": "t_cppt_tindakan",
+   "rows": 0
+  },
+  {
+   "table": "t_deposit_ranap",
+   "rows": 15
+  },
+  {
+   "table": "t_detail_diagnosadanterapi",
+   "rows": 11944
+  },
+  {
+   "table": "t_detail_diagnosakep",
+   "rows": 11711
+  },
+  {
+   "table": "t_detail_diagnosakep_bidan",
+   "rows": 603
+  },
+  {
+   "table": "t_detail_diagnosakep_bidan_ranap",
+   "rows": 140
+  },
+  {
+   "table": "t_detail_diagnosakep_ranap",
+   "rows": 899
+  },
+  {
+   "table": "t_detail_diagnosakep_ranap_2",
+   "rows": 944
+  },
+  {
+   "table": "t_detail_diagnosaterapi_ranap",
+   "rows": 1064
+  },
+  {
+   "table": "t_diagnosadanterapi",
+   "rows": 12126
+  },
+  {
+   "table": "t_diagnosakeb_implementasi",
+   "rows": 128
+  },
+  {
+   "table": "t_diagnosakep",
+   "rows": 12367
+  },
+  {
+   "table": "t_diagnosakep_implementasi",
+   "rows": 6379
+  },
+  {
+   "table": "t_diagnosakep_ranap",
+   "rows": 1087
+  },
+  {
+   "table": "t_diagnosaterapi_ranap",
+   "rows": 1134
+  },
+  {
+   "table": "t_diagnosa_images",
+   "rows": 38
+  },
+  {
+   "table": "t_diagnosa_img",
+   "rows": 8
+  },
+  {
+   "table": "t_diet_khusus",
+   "rows": 3653
+  },
+  {
+   "table": "t_discharge",
+   "rows": 685
+  },
+  {
+   "table": "t_edukasi_pasien",
+   "rows": 1523
+  },
+  {
+   "table": "t_edukasi_pasien_detail",
+   "rows": 1814
+  },
+  {
+   "table": "t_eklaim_klaimbaru",
+   "rows": 0
+  },
+  {
+   "table": "t_evaluasi_mpp",
+   "rows": 0
+  },
+  {
+   "table": "t_hasillab",
+   "rows": 3025
+  },
+  {
+   "table": "t_hasillab_detail",
+   "rows": 29980
+  },
+  {
+   "table": "t_hasilpa",
+   "rows": 274
+  },
+  {
+   "table": "t_history_ranap",
+   "rows": 2502
+  },
+  {
+   "table": "t_hutang_pasien",
+   "rows": 0
+  },
+  {
+   "table": "t_klaim",
+   "rows": 8620
+  },
+  {
+   "table": "t_klaim_prediksi",
+   "rows": 402
+  },
+  {
+   "table": "t_klaim_upload",
+   "rows": 60826
+  },
+  {
+   "table": "t_koding",
+   "rows": 6735
+  },
+  {
+   "table": "t_konsul_ranap",
+   "rows": 1594
+  },
+  {
+   "table": "t_konsul_ranap_copy1",
+   "rows": 271
+  },
+  {
+   "table": "t_laporan_operasi",
+   "rows": 545
+  },
+  {
+   "table": "t_lembar_observasi",
+   "rows": 534
+  },
+  {
+   "table": "t_medis_prasedasi",
+   "rows": 83
+  },
+  {
+   "table": "t_mpp",
+   "rows": 193
+  },
+  {
+   "table": "t_mutasi_ranap",
+   "rows": 0
+  },
+  {
+   "table": "t_no_antrian",
+   "rows": 103
+  },
+  {
+   "table": "t_okupasi_terapi",
+   "rows": 0
+  },
+  {
+   "table": "t_operasi",
+   "rows": 625
+  },
+  {
+   "table": "t_orderadmission",
+   "rows": 1158
+  },
+  {
+   "table": "t_orderlab",
+   "rows": 10534
+  },
+  {
+   "table": "t_orderlab_file",
+   "rows": 3
+  },
+  {
+   "table": "t_orderpa",
+   "rows": 278
+  },
+  {
+   "table": "t_orderpa_file",
+   "rows": 0
+  },
+  {
+   "table": "t_orderrad_file",
+   "rows": 14
+  },
+  {
+   "table": "t_order_operasi",
+   "rows": 666
+  },
+  {
+   "table": "t_pemberian_cairan",
+   "rows": 575
+  },
+  {
+   "table": "t_pemberian_obat",
+   "rows": 19972
+  },
+  {
+   "table": "t_pemeriksaan_ttv",
+   "rows": 7026
+  },
+  {
+   "table": "t_pencatatan_tindakan",
+   "rows": 27
+  },
+  {
+   "table": "t_pendaftaran",
+   "rows": 12625
+  },
+  {
+   "table": "t_pendaftaran_iso",
+   "rows": 13373
+  },
+  {
+   "table": "t_pendaftaran_iso_ranap",
+   "rows": 1071
+  },
+  {
+   "table": "t_pendaftaran_log",
+   "rows": 110
+  },
+  {
+   "table": "t_penunjang_lainnya",
+   "rows": 7008
+  },
+  {
+   "table": "t_persalinan",
+   "rows": 49
+  },
+  {
+   "table": "t_persiapan_ok",
+   "rows": 34
+  },
+  {
+   "table": "t_ppi",
+   "rows": 382
+  },
+  {
+   "table": "t_radiologi",
+   "rows": 1893
+  },
+  {
+   "table": "t_radiologi_copy1",
+   "rows": 66
+  },
+  {
+   "table": "t_radiologi_expertise",
+   "rows": 1484
+  },
+  {
+   "table": "t_rekonsiliasi_obat",
+   "rows": 39
+  },
+  {
+   "table": "t_resep_kacamata",
+   "rows": 38
+  },
+  {
+   "table": "t_reservasi",
+   "rows": 722
+  },
+  {
+   "table": "t_resumemedis_ranap",
+   "rows": 1020
+  },
+  {
+   "table": "t_satusehat",
+   "rows": 5658
+  },
+  {
+   "table": "t_satusehat_ranap",
+   "rows": 6
+  },
+  {
+   "table": "t_skd_istirahat",
+   "rows": 29
+  },
+  {
+   "table": "t_skd_kelahiran",
+   "rows": 0
+  },
+  {
+   "table": "t_skd_kematian",
+   "rows": 2
+  },
+  {
+   "table": "t_skd_narkoba",
+   "rows": 0
+  },
+  {
+   "table": "t_skd_sehatfisik",
+   "rows": 0
+  },
+  {
+   "table": "t_skd_sehatjiwa",
+   "rows": 0
+  },
+  {
+   "table": "t_terapi_obat",
+   "rows": 95490
+  },
+  {
+   "table": "t_terapi_obat_racikan",
+   "rows": 1265
+  },
+  {
+   "table": "t_terapi_wicara",
+   "rows": 0
+  },
+  {
+   "table": "t_terminal",
+   "rows": 0
+  },
+  {
+   "table": "t_tindakan_kolaborasi",
+   "rows": 0
+  },
+  {
+   "table": "t_transfer_internal",
+   "rows": 2191
+  },
+  {
+   "table": "t_triase_igd",
+   "rows": 1168
+  },
+  {
+   "table": "user_level",
+   "rows": 44
+  },
+  {
+   "table": "v_alldokter",
+   "rows": null
+  },
+  {
+   "table": "v_allperawat",
+   "rows": null
+  },
+  {
+   "table": "v_billrajal",
+   "rows": null
+  },
+  {
+   "table": "v_billranap",
+   "rows": null
+  },
+  {
+   "table": "v_cppt_operan",
+   "rows": null
+  },
+  {
+   "table": "v_diet_khusus_latest",
+   "rows": null
+  },
+  {
+   "table": "v_namapemeriksaan_olab",
+   "rows": null
+  },
+  {
+   "table": "v_namapemeriksaan_tmplab",
+   "rows": null
+  },
+  {
+   "table": "v_namapemeriksaan_tmplab_copy1",
+   "rows": null
+  },
+  {
+   "table": "v_namapemeriksaan_tmprad",
+   "rows": null
+  },
+  {
+   "table": "v_resep",
+   "rows": null
+  },
+  {
+   "table": "v_resep_new",
+   "rows": null
+  },
+  {
+   "table": "v_tarif_aktif",
+   "rows": null
+  },
+  {
+   "table": "v_tarif_lab",
+   "rows": null
+  },
+  {
+   "table": "v_tarif_lain",
+   "rows": null
+  },
+  {
+   "table": "v_tarif_pa",
+   "rows": null
+  },
+  {
+   "table": "v_tarif_rad",
+   "rows": null
+  }
+ ],
+ "esirs_rshasta_antrian": [
+  {
+   "table": "antrian_farmasi",
+   "rows": 13566
+  },
+  {
+   "table": "antrian_klinik",
+   "rows": 14160
+  },
+  {
+   "table": "antrian_register",
+   "rows": 14022
+  },
+  {
+   "table": "channel_display",
+   "rows": 2
+  },
+  {
+   "table": "kode_antrian",
+   "rows": 38
+  },
+  {
+   "table": "log_task",
+   "rows": 60051
+  },
+  {
+   "table": "loket_register",
+   "rows": 4
+  },
+  {
+   "table": "reservasi",
+   "rows": 4667
+  },
+  {
+   "table": "setting_register",
+   "rows": 0
+  },
+  {
+   "table": "task_id",
+   "rows": 8
+  },
+  {
+   "table": "types",
+   "rows": 2
+  },
+  {
+   "table": "update_antrian_farmasi",
+   "rows": 0
+  },
+  {
+   "table": "update_antrian_klinik",
+   "rows": 1238
+  }
+ ],
+ "esirs_rshasta_farmasi": [
+  {
+   "table": "f_barang",
+   "rows": 5
+  },
+  {
+   "table": "f_depo",
+   "rows": 35
+  },
+  {
+   "table": "f_depo_stok",
+   "rows": 11655
+  },
+  {
+   "table": "f_depo_stok_copy1",
+   "rows": 11322
+  },
+  {
+   "table": "f_golongan_obat",
+   "rows": 9
+  },
+  {
+   "table": "f_group_obat",
+   "rows": 19
+  },
+  {
+   "table": "f_jenis_barang",
+   "rows": 18
+  },
+  {
+   "table": "f_kategori_barang",
+   "rows": 7
+  },
+  {
+   "table": "f_kelompok_terapi_obat",
+   "rows": 116
+  },
+  {
+   "table": "f_obat",
+   "rows": 3797
+  },
+  {
+   "table": "f_obat_copy1",
+   "rows": 3770
+  },
+  {
+   "table": "f_obat_detail",
+   "rows": 11798
+  },
+  {
+   "table": "f_obat_detail_copy1",
+   "rows": 11410
+  },
+  {
+   "table": "f_produsen",
+   "rows": 314
+  },
+  {
+   "table": "f_satuan_obat",
+   "rows": 57
+  },
+  {
+   "table": "f_signa",
+   "rows": 9
+  },
+  {
+   "table": "f_status_mutasi",
+   "rows": 16
+  },
+  {
+   "table": "f_supplier",
+   "rows": 314
+  },
+  {
+   "table": "f_supplier_1",
+   "rows": 159
+  },
+  {
+   "table": "f_template_obat",
+   "rows": 2
+  },
+  {
+   "table": "f_volume_barang",
+   "rows": 3
+  },
+  {
+   "table": "penjualan_vasovix",
+   "rows": null
+  },
+  {
+   "table": "t_bayar_nonpasien",
+   "rows": 1860
+  },
+  {
+   "table": "t_billing_obat",
+   "rows": 19368
+  },
+  {
+   "table": "t_billing_obat_copy1",
+   "rows": 16990
+  },
+  {
+   "table": "t_billing_obat_detail",
+   "rows": 112630
+  },
+  {
+   "table": "t_billing_obat_detail_copy1",
+   "rows": 96255
+  },
+  {
+   "table": "t_buffer_stok",
+   "rows": 0
+  },
+  {
+   "table": "t_hutang_obat",
+   "rows": 7
+  },
+  {
+   "table": "t_hutang_obat_detail",
+   "rows": 9
+  },
+  {
+   "table": "t_kartu_stok",
+   "rows": 0
+  },
+  {
+   "table": "t_kartu_stok_barang",
+   "rows": 0
+  },
+  {
+   "table": "t_mutasi_stok",
+   "rows": 24233
+  },
+  {
+   "table": "t_mutasi_stok_detail",
+   "rows": 153920
+  },
+  {
+   "table": "t_opname",
+   "rows": 215
+  },
+  {
+   "table": "t_opname_detail",
+   "rows": 7017
+  },
+  {
+   "table": "t_pemesanan_barang",
+   "rows": 60
+  },
+  {
+   "table": "t_pemesanan_barang_detail",
+   "rows": 214
+  },
+  {
+   "table": "t_penerimaan_barang",
+   "rows": 55
+  },
+  {
+   "table": "t_penerimaan_barang_detail",
+   "rows": 193
+  },
+  {
+   "table": "t_pengembalian_barang_detail",
+   "rows": 0
+  },
+  {
+   "table": "t_permintaan_unit",
+   "rows": 130
+  },
+  {
+   "table": "t_permintaan_unit_detail",
+   "rows": 790
+  },
+  {
+   "table": "t_retur_obat",
+   "rows": 511
+  },
+  {
+   "table": "t_retur_obat_detail",
+   "rows": 1344
+  },
+  {
+   "table": "t_terapi_obat",
+   "rows": 103811
+  },
+  {
+   "table": "t_terapi_obat_racikan",
+   "rows": 1221
+  },
+  {
+   "table": "v_bill_nonpasien",
+   "rows": null
+  },
+  {
+   "table": "v_resep",
+   "rows": null
+  },
+  {
+   "table": "v_resep_new",
+   "rows": null
+  }
+ ],
+ "esirs_rshasta_genlogs": [
+  {
+   "table": "log_aplicare",
+   "rows": 0
+  },
+  {
+   "table": "log_billing_detail",
+   "rows": 65011
+  },
+  {
+   "table": "log_skd",
+   "rows": 3
+  },
+  {
+   "table": "user_log",
+   "rows": 33858
+  }
+ ]
+}

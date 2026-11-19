@@ -1,0 +1,35 @@
+{
+  "name": "socketuser",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "pm2:start": "pm2 start src/index.js --name socketclient",
+    "pm2:restart": "pm2 restart socketclient",
+    "pm2:stop": "pm2 stop socketclient",
+    "pm2:logs": "pm2 logs socketclient"
+  },
+  "bin": "src/index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@node-escpos/adapter": "^0.0.1",
+    "@node-escpos/core": "^0.6.0",
+    "@node-escpos/usb-adapter": "^0.3.1",
+    "crypto": "^1.0.1",
+    "dotenv": "^17.2.2",
+    "escpos": "^3.0.0-alpha.6",
+    "escpos-usb": "^3.0.0-alpha.4",
+    "socket.io-client": "^4.8.1",
+    "usb": "^2.16.0",
+    "uuid": "^12.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10",
+    "pkg": "^5.8.1"
+  }
+}

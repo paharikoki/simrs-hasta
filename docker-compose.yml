@@ -1,0 +1,170 @@
+services:
+  # ---------------------------------------------------------------------------
+  # Socket.IO server for queue/antrean events (runs inside Docker)
+  # ---------------------------------------------------------------------------
+  queue:
+    build:
+      context: ./socketantrean
+      dockerfile: Dockerfile
+    container_name: simrs_queue
+    restart: unless-stopped
+    ports:
+      - "${QUEUE_PORT:-3012}:3012"
+    environment:
+      PORT: "3012"
+      CORS_ORIGIN: "*"
+      AUTH_TOKEN: "${SOCKET_AUTH_TOKEN:-VmYA4mMum4yaU6lTnWPASZudNV6xcpfQ}"
+      TZ: "${TZ:-Asia/Jakarta}"
+    networks:
+      - simrs
+
+  # ---------------------------------------------------------------------------
+  # SIMRS application (CodeIgniter 4 + PHP 8.2 + Apache + ionCube Loader)
+  # This service is built locally from the repository, not pulled from a registry.
+  # ---------------------------------------------------------------------------
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: simrs_app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      # Bind-mount the project so code changes are visible immediately
+      - .:/var/www/html
+    environment:
+      # Match host UID/GID so files created by the container stay editable
+      HOST_UID: "${HOST_UID:-1000}"
+      HOST_GID: "${HOST_GID:-1000}"
+
+      # Socket server (Docker service on the same network)
+      SOCKET_SERVER_URL: "${SOCKET_SERVER_URL:-http://queue:3012}"
+      SOCKET_AUTH_TOKEN: "${SOCKET_AUTH_TOKEN:-VmYA4mMum4yaU6lTnWPASZudNV6xcpfQ}"
+
+      # --- CodeIgniter -------------------------------------------------------
+      CI_ENVIRONMENT: "${CI_ENVIRONMENT:-development}"
+      app.baseURL: "${APP_BASE_URL:-http://localhost:8080/}"
+      APP_BASE_URL: "${APP_BASE_URL:-http://localhost:8080/}"
+
+      # --- Database: group `default` (esirs_rshasta) -------------------------
+      database.default.hostname: db
+      database.default.database: esirs_rshasta
+      database.default.username: "${DB_USER:-simrs}"
+      database.default.password: "${DB_PASSWORD:-simrs}"
+      database.default.DBDriver: MySQLi
+      database.default.port: "3306"
+
+      # --- Database: group `dbantrian` --------------------------------------
+      database.dbantrian.hostname: db
+      database.dbantrian.database: esirs_rshasta_antrian
+      database.dbantrian.username: "${DB_USER:-simrs}"
+      database.dbantrian.password: "${DB_PASSWORD:-simrs}"
+      database.dbantrian.DBDriver: MySQLi
+      database.dbantrian.port: "3306"
+
+      # --- Database: group `dbfarmasi` --------------------------------------
+      database.dbfarmasi.hostname: db
+      database.dbfarmasi.database: esirs_rshasta_farmasi
+      database.dbfarmasi.username: "${DB_USER:-simrs}"
+      database.dbfarmasi.password: "${DB_PASSWORD:-simrs}"
+      database.dbfarmasi.DBDriver: MySQLi
+      database.dbfarmasi.port: "3306"
+
+      # --- Database: group `dblogs` -----------------------------------------
+      database.dblogs.hostname: db
+      database.dblogs.database: esirs_rshasta_genlogs
+      database.dblogs.username: "${DB_USER:-simrs}"
+      database.dblogs.password: "${DB_PASSWORD:-simrs}"
+      database.dblogs.DBDriver: MySQLi
+      database.dblogs.port: "3306"
+
+      TZ: "${TZ:-Asia/Jakarta}"
+    depends_on:
+      db-import:
+        condition: service_completed_successfully
+    networks:
+      - simrs
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # ---------------------------------------------------------------------------
+  # MySQL 8.0
+  # ---------------------------------------------------------------------------
+  db:
+    image: mysql:8.0
+    container_name: simrs_db
+    restart: unless-stopped
+    ports:
+      - "${DB_PORT:-3307}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:-root}"
+      MYSQL_USER: "${DB_USER:-simrs}"
+      MYSQL_PASSWORD: "${DB_PASSWORD:-simrs}"
+      TZ: "${TZ:-Asia/Jakarta}"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/mysql/my.cnf:/etc/mysql/conf.d/simrs.cnf:ro
+      # Only create the databases during MySQL bootstrap.
+      - ./docker/mysql-init/01-create-databases.sql:/docker-entrypoint-initdb.d/01-create-databases.sql:ro
+      # SQL dumps are mounted by the separate db-import service.
+      - ./:/dump:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${DB_ROOT_PASSWORD:-root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 180s
+    networks:
+      - simrs
+
+  # ---------------------------------------------------------------------------
+  # Import all SQL dumps after MySQL is healthy. This is a separate service so
+  # a large-dump failure can be retried without deleting db_data.
+  # ---------------------------------------------------------------------------
+  db-import:
+    image: mysql:8.0
+    container_name: simrs_db_import
+    restart: "no"
+    command: ["/bin/bash", "/import/02-import-dumps.sh"]
+    environment:
+      MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:-root}"
+      MYSQL_HOST: db
+    volumes:
+      - ./docker/mysql-init/02-import-dumps.sh:/import/02-import-dumps.sh:ro
+      - ./:/dump:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - simrs
+
+  # ---------------------------------------------------------------------------
+  # phpMyAdmin - browser-based database management
+  # ---------------------------------------------------------------------------
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    container_name: simrs_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "${PMA_PORT:-8081}:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: "3306"
+      # Leave PMA_USER/PMA_PASSWORD unset so the normal login screen is shown
+      UPLOAD_LIMIT: 1024M
+      MEMORY_LIMIT: 1024M
+      MAX_EXECUTION_TIME: 0
+      TZ: "${TZ:-Asia/Jakarta}"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - simrs
+
+volumes:
+  db_data:
+
+networks:
+  simrs:
+    driver: bridge

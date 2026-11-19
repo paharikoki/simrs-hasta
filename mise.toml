@@ -1,0 +1,63 @@
+# mise tasks untuk SIMRS Hasta Husada
+# App PHP + ionCube + MySQL jalan di Docker. mise hanya mengelola tool
+# (node untuk subproject Express/socket) dan shortcut perintah docker compose
+# yang selalu butuh --env-file .env.docker.
+
+[tools]
+node = "latest"
+
+[tasks.install]
+description = "Install dependency 3 subproject Node"
+run = [
+  "npm --prefix antrean-api install",
+  "npm --prefix socketantrean install",
+  "npm --prefix socketuser install",
+]
+
+[tasks.up]
+description = "Build image app lalu start semua service"
+run = ["docker compose --env-file .env.docker up -d --build"]
+
+[tasks.start]
+description = "Start service tanpa rebuild image"
+run = ["docker compose --env-file .env.docker up -d"]
+
+[tasks.down]
+description = "Stop semua service (volume DB tetap aman)"
+run = ["docker compose --env-file .env.docker down"]
+
+[tasks.reset]
+description = "Hapus volume lalu import ulang semua dump dari awal"
+run = [
+  "docker compose --env-file .env.docker down -v",
+  "docker compose --env-file .env.docker up -d",
+]
+confirm = "down -v akan MENGHAPUS semua data database. Lanjut?"
+
+[tasks.ps]
+description = "Status container"
+run = ["docker compose --env-file .env.docker ps"]
+
+[tasks.logs]
+description = "Follow log db + app"
+run = ["docker compose --env-file .env.docker logs -f db app"]
+
+[tasks.restart]
+description = "Restart semua service"
+run = ["docker compose --env-file .env.docker restart"]
+
+[tasks.shell]
+description = "Shell di container app"
+run = ["docker compose --env-file .env.docker exec app bash"]
+
+[tasks.db]
+description = "Shell mysql client di container db"
+run = ["docker compose --env-file .env.docker exec db mysql -usimrs -psimrs"]
+
+[tasks.api]
+description = "Jalankan antrean-api (Express, port dari antrean-api/src)"
+run = ["npm --prefix antrean-api run dev"]
+
+[tasks.socket]
+description = "Jalankan socketantrean (Socket.IO server)"
+run = ["npm --prefix socketantrean run dev"]

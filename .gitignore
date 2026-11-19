@@ -1,0 +1,58 @@
+# ignore
+writable/
+app/Controllers/SimrsController.php
+app/Libraries/Appset.php
+rshastahusada.code-workspace
+inc.con.php
+*copy.php
+#public/uploads/backupdb/
+vendor/
+dokumen/
+*.zip
+*DS_Store*
+app/Config/Database_lokal.php
+app/Config/Constants.php
+app/Config/Database.php
+.idea/
+# Auto-generated entries
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+dist/
+build/
+*.log
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Sensitive files (auto-detected)
+.env
+debug.log
+esirs_rshasta202607092357.sql (large file: 363MB)
+esirs_rshasta_farmasi202607092357.sql (large file: 146MB)
+esirs_rshasta_genlogs202607092357.sql (large file: 111MB)
+phpunit.xml.dist
+rootCA.pem
+
+esirs_rshasta*

@@ -1,0 +1,454 @@
+/* =========================================================
+   sky-holidays.css — Holiday decoration & animation styles
+   ========================================================= */
+
+/* ── Layout ─────────────────────────────────────────────── */
+
+.holiday-banner{
+  position:absolute;
+  top:0;left:0;right:0;bottom:0;
+  pointer-events:none;
+  z-index:15;
+  overflow:hidden;
+}
+
+.holiday-label{
+  position:absolute;
+  top:10px;left:50%;
+  transform:translateX(-50%);
+  white-space:nowrap;
+  font-size:13px;
+  font-weight:600;
+  color:#fff;
+  text-shadow:0 1px 4px rgba(0,0,0,0.5);
+  background:rgba(0,0,0,0.30);
+  backdrop-filter:blur(6px);
+  border-radius:10px;
+  padding:4px 14px;
+  letter-spacing:.3px;
+  z-index:5;
+  animation:h-popIn .7s ease;
+}
+
+.holiday-decor{
+  position:absolute;
+  right:0;top:0;
+  width:300px;height:100%;
+  z-index:3;
+  overflow:hidden;
+  contain:layout style;
+}
+
+.holiday-fx{
+  position:absolute;
+  top:0;left:0;right:0;bottom:0;
+  z-index:2;
+  overflow:hidden;
+  contain:layout style;
+}
+
+/* Shift sun/moon left when holiday decor is showing */
+.h-active .sun  { right:calc(15% + 80px) !important; transition:right .8s ease !important; }
+.h-active .moon { right:calc(17% + 80px) !important; transition:right .8s ease !important; }
+
+/* =========================================================
+   DECORATIONS — positioned inside .holiday-decor
+   ========================================================= */
+
+/* ── Mosque silhouette ───────────────────────────────────── */
+
+.h-mosque{
+  position:absolute;
+  bottom:0;right:0;
+  height:88px;width:auto;
+  opacity:.85;
+  animation:h-fadeIn 2s ease;
+  color:rgba(255,255,255,0.85);
+}
+
+/* ── Islamic crescent + star ─────────────────────────────── */
+
+.h-icrescent{
+  position:absolute;
+  filter:drop-shadow(0 0 6px rgba(255,213,79,.5));
+  animation:h-fadeIn 1.2s ease, h-float 4s ease-in-out infinite;
+}
+
+/* ── Islamic lantern (Fanoos) — positioned via inline style ─ */
+
+.h-ilantern-wrap{
+  position:absolute;
+  top:0;
+  transform-origin:top center;
+  filter:drop-shadow(0 1px 3px rgba(200,151,42,.35));
+  animation:h-lanternBob 3.5s ease-in-out infinite, h-fadeIn 1s ease;
+  will-change:transform;
+}
+.h-ilantern{
+  display:block;
+}
+
+/* ── Christmas tree ──────────────────────────────────────── */
+
+.h-tree{
+  position:absolute;
+  bottom:0;
+  animation:h-fadeIn 1.5s ease;
+}
+.h-tree-star{
+  animation:h-twinkle 2s ease-in-out infinite;
+}
+
+/* ── Ketupat ─────────────────────────────────────────────── */
+
+.h-ketupat-wrap{
+  position:absolute;
+  top:0;
+  transform-origin:top center;
+  animation:h-swing 3s ease-in-out infinite, h-fadeIn 1s ease;
+  will-change:transform;
+}
+.h-ketupat{
+  display:block;
+}
+
+/* ── Chinese lantern ─────────────────────────────────────── */
+
+.h-lantern-wrap{
+  position:absolute;
+  top:0;
+  transform-origin:top center;
+  animation:h-lanternBob 3s ease-in-out infinite, h-fadeIn 1s ease;
+  will-change:transform;
+}
+.h-lantern{
+  display:block;
+}
+
+/* ── Petasan renteng (firecracker string) ────────────────── */
+
+.h-petasan-wrap{
+  position:absolute;
+  top:0;
+  transform-origin:top center;
+  animation:h-petasanSway 2s ease-in-out infinite, h-fadeIn 1s ease;
+  will-change:transform;
+}
+.h-petasan{
+  display:block;
+  /* bottom half swings harder via nested transform */
+}
+/* overlay a second sway on the SVG itself — amplifies toward bottom */
+.h-petasan-wrap .h-petasan{
+  transform-origin:50% 0;
+  animation:h-petasanSwayDeep 1.4s ease-in-out infinite;
+}
+/* ── Flag merah putih ────────────────────────────────────── */
+
+.h-flag{
+  position:absolute;
+  bottom:5px;right:30px;
+  animation:h-fadeIn 1s ease;
+}
+.h-flag-cloth{
+  animation:h-flagWave 2s ease-in-out infinite;
+  transform-origin:left center;
+}
+
+/* ── Quran glow ──────────────────────────────────────────── */
+
+.h-quran{
+  position:absolute;
+  bottom:15px;right:130px;
+  animation:h-fadeIn 1.5s ease, h-glow 3s ease-in-out infinite;
+}
+
+/* =========================================================
+   FX PARTICLES — positioned inside .holiday-fx
+   ========================================================= */
+
+/* ── Confetti ────────────────────────────────────────────── */
+
+.h-confetti{
+  position:absolute;
+  top:-20px;
+  width:8px;height:14px;
+  border-radius:2px;
+  animation:h-confettiFall linear infinite;
+  will-change:transform;
+}
+
+/* ── Snow ────────────────────────────────────────────────── */
+
+.h-snow{
+  position:absolute;
+  top:-8px;
+  background:white;
+  border-radius:50%;
+  opacity:.85;
+  animation:h-snowFall linear infinite;
+  will-change:transform;
+}
+
+/* ── Sparkle / stars ─────────────────────────────────────── */
+
+.h-sparkle{
+  position:absolute;
+  border-radius:50%;
+  animation:h-twinkle ease-in-out infinite;
+}
+
+/* ── Flower petal ────────────────────────────────────────── */
+
+.h-petal{
+  position:absolute;
+  top:-12px;
+  animation:h-petalFall linear infinite;
+}
+
+/* ── Light ray ───────────────────────────────────────────── */
+
+.h-ray{
+  position:absolute;
+  top:0;
+  width:3px;
+  height:100%;
+  border-radius:0 0 3px 3px;
+  background:linear-gradient(to bottom,rgba(255,255,220,.9),rgba(255,255,220,0));
+  opacity:0;
+  animation:h-rayPulse ease-in-out infinite;
+}
+
+/* ── Sky lantern (Waisak) ────────────────────────────────── */
+
+.h-skylantern{
+  position:absolute;
+  bottom:-50px;
+  opacity:0;
+  animation:h-skylanternRise linear infinite;
+}
+
+/* ── Firework burst ──────────────────────────────────────── */
+
+/* ── Firework trail (rocket going up) ─────────────────────── */
+
+.h-fw-wrap{
+  position:absolute;
+  top:0;bottom:0;
+  width:4px;
+}
+.h-fw-trail{
+  position:absolute;
+  bottom:0;left:1px;
+  width:2px;height:0;
+  border-radius:1px;
+  opacity:0;
+  will-change:transform,opacity;
+  animation:h-fwLaunch ease-in forwards;
+}
+.h-fw-burst{
+  position:absolute;
+  left:50%;
+  width:0;height:0;
+}
+.h-fw-dot{
+  position:absolute;
+  width:3px;height:3px;
+  border-radius:50%;
+  opacity:0;
+  will-change:transform,opacity;
+  animation:h-fwBurst ease-out forwards;
+}
+
+/* ── Fire particle (Hari Pahlawan) ───────────────────────── */
+
+.h-fire{
+  position:absolute;
+  bottom:0;
+  border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);
+  opacity:0;
+  animation:h-fireRise ease-out infinite;
+}
+
+/* =========================================================
+   KEYFRAMES
+   ========================================================= */
+
+@keyframes h-fadeIn{
+  from{opacity:0} to{opacity:1}
+}
+
+@keyframes h-popIn{
+  0%  {transform:translateX(-50%) scale(.6);opacity:0}
+  70% {transform:translateX(-50%) scale(1.05)}
+  100%{transform:translateX(-50%) scale(1);opacity:1}
+}
+
+@keyframes h-float{
+  0%,100%{transform:translateY(0)}
+  50%    {transform:translateY(-8px)}
+}
+
+@keyframes h-swing{
+  0%,100%{transform:rotate(-4deg)}
+  50%    {transform:rotate(4deg)}
+}
+
+@keyframes h-lanternBob{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%    {transform:translateY(-6px) rotate(2deg)}
+}
+
+/* petasan: gentle top-level sway */
+@keyframes h-petasanSway{
+  0%,100%{transform:rotate(-3deg)}
+  50%    {transform:rotate(3deg)}
+}
+/* petasan: deeper sway on the SVG — amplifies bottom half naturally */
+@keyframes h-petasanSwayDeep{
+  0%,100%{transform:rotate(4deg)}
+  30%    {transform:rotate(-5deg)}
+  70%    {transform:rotate(5deg)}
+}
+
+@keyframes h-flagWave{
+  0%,100%{transform:skewY(0deg) scaleX(1)}
+  25%    {transform:skewY(-2deg) scaleX(.97)}
+  75%    {transform:skewY(2deg) scaleX(1.02)}
+}
+
+@keyframes h-glow{
+  0%,100%{opacity:.8}
+  50%    {opacity:1}
+}
+
+@keyframes h-confettiFall{
+  0%  {transform:translateY(-20px) rotate(0);opacity:1}
+  100%{transform:translateY(220px) rotate(720deg);opacity:0}
+}
+
+@keyframes h-snowFall{
+  0%  {transform:translate3d(0,-10px,0);opacity:0}
+  10% {opacity:.85}
+  100%{transform:translate3d(15px,200px,0);opacity:0}
+}
+
+@keyframes h-twinkle{
+  0%,100%{opacity:.15;transform:scale(.7)}
+  50%    {opacity:1;transform:scale(1.3)}
+}
+
+@keyframes h-petalFall{
+  0%  {transform:translate3d(0,-12px,0) rotate(0);opacity:.9}
+  100%{transform:translate3d(25px,200px,0) rotate(360deg);opacity:0}
+}
+
+@keyframes h-rayPulse{
+  0%,100%{opacity:0}
+  50%    {opacity:.65}
+}
+
+@keyframes h-skylanternRise{
+  0%  {transform:translateY(0);opacity:0}
+  15% {opacity:.85}
+  100%{transform:translateY(-250px) translateX(10px);opacity:0}
+}
+
+@keyframes h-fwLaunch{
+  0%  {height:0;opacity:0;transform:translateY(0)}
+  10% {opacity:1}
+  70% {height:var(--trail-h,60px);opacity:.9;transform:translateY(calc(-1 * var(--launch-h,80px)))}
+  100%{height:6px;opacity:0;transform:translateY(calc(-1 * var(--launch-h,80px)))}
+}
+@keyframes h-fwBurst{
+  0%  {transform:translate(0,0) scale(1);opacity:1}
+  60% {opacity:.7}
+  100%{transform:translate(var(--dx,20px),var(--dy,20px)) scale(.2);opacity:0}
+}
+
+@keyframes h-fireRise{
+  0%  {transform:rotate(-45deg) translateY(0) scale(.6);opacity:0}
+  30% {opacity:.8}
+  100%{transform:rotate(-45deg) translateY(-30px) scale(.2);opacity:0}
+}
+
+/* =========================================================
+   TEST PANEL
+   ========================================================= */
+
+.htp-panel{
+  position:absolute;
+  bottom:8px;
+  left:10px;
+  z-index:50;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:4px;
+}
+
+.htp-toggle{
+  width:28px;height:28px;
+  border-radius:50%;
+  border:1.5px solid rgba(255,255,255,0.55);
+  background:rgba(0,0,0,0.35);
+  backdrop-filter:blur(6px);
+  color:#fff;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  padding:0;
+  transition:background .2s;
+  opacity:.7;
+}
+.htp-toggle:hover{ background:rgba(0,0,0,0.55); opacity:1; }
+
+.htp-body{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  background:rgba(0,0,0,0.45);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:8px;
+  padding:5px 8px;
+}
+
+.htp-sep{
+  width:1px;
+  height:16px;
+  background:rgba(255,255,255,0.22);
+  flex-shrink:0;
+}
+
+.htp-body select{
+  font-size:11px;
+  padding:2px 4px;
+  border-radius:5px;
+  border:1px solid rgba(255,255,255,0.3);
+  background:rgba(255,255,255,0.1);
+  color:#fff;
+  max-width:160px;
+  cursor:pointer;
+  outline:none;
+}
+.htp-body select option{ background:#222; color:#fff; }
+
+.htp-btn{
+  font-size:11px;
+  padding:2px 8px;
+  border-radius:5px;
+  border:1px solid rgba(255,255,255,0.35);
+  background:rgba(255,255,255,0.15);
+  color:#fff;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .15s;
+}
+.htp-btn:hover{ background:rgba(255,255,255,0.3); }
+.htp-btn-reset{
+  padding:2px 7px;
+  border-color:rgba(255,100,100,0.5);
+  background:rgba(200,50,50,0.25);
+}
+.htp-btn-reset:hover{ background:rgba(200,50,50,0.5); }

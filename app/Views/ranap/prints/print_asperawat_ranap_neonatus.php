@@ -1,0 +1,546 @@
+<?php
+use App\Models\Mapp;
+use App\Models\Mrajal;
+use App\Models\Mranap;
+use App\Libraries\Lsimrs;
+use App\Libraries\Lapp;
+$this->request = \Config\Services::request();
+$this->mapp = new Mapp();
+$this->mrajal = new Mrajal();
+$this->mranap = new Mranap();
+$this->simrs = new Lsimrs();
+$this->lapp = new Lapp();
+$this->db = db_connect();
+?>
+<html>
+<link rel="stylesheet" type="text/css" href="<?=STATIC_PATH?>css/print.css">
+<style>
+
+.page-header, .page-header-space {
+  height: 170px;
+}
+
+.page-footer, .page-footer-space {
+  height: 20px;
+
+}
+
+.page-footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  border-top: 1px solid black; 
+  
+}
+
+.page-header {
+  position: fixed;
+  top: 0mm;
+  width: 100%;
+   
+}
+
+.page {
+  page-break-after: always;
+}
+
+@page {
+    margin-top:7px;
+    margin-left: 5px;
+	margin-right: 7px;
+}
+
+@media print {
+   thead {display: table-header-group;} 
+   tfoot {display: table-footer-group;}
+   
+   button {display: none;}
+   
+   body {margin: 0;}
+   
+   
+}
+</style>
+ <script src="<?=PLUGIN_URL?>jquery/jquery.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="<?=CSS_URL?>imgnotes.min.css">
+
+<?php 
+$koderm = 'RM-4A';
+if (strlen($this->request->getGet('idx'))>'9' OR ctype_digit($this->request->getGet('idx'))==FALSE) {
+	return redirect()->to(base_url('rawatinap'));
+	  exit();
+  } 
+  else if (ctype_digit($this->request->getGet('idp'))==FALSE) {
+	return redirect()->to(base_url('rawatinap'));
+		  exit();
+  } else {
+  
+	  $idx=trim($this->request->getGet('idx'));
+	  $idp=trim($this->request->getGet('idp'));
+	  $qpx = $this->mranap->get_pasien_ranap_1($idx,$idp);
+	  if ($qpx->getNumRows() > 0 ) {
+		$rpx = $qpx->getResultArray();
+		  $namapx = $rpx[0]['NAMA'];
+		  $ida = $rpx[0]['ID_ADMISSION'];
+		  $idxdaftar = $idx =  $rpx[0]['IDXDAFTAR'];
+		  $idxpasien =  $rpx[0]['IDXPASIEN'];
+		  $namapx = $rpx[0]['namapasien'];
+		  $norawat = $rpx[0]['NORAWAT'];
+		  $nomr= $rpx[0]['NOMR'];
+		  $umur_th = $rpx[0]['UMUR'];
+		  $umur_th_only = trim(substr($umur_th, 0, 3));
+		  $kdrujuk = $rpx[0]['KDRUJUK'];
+		  $kdpoly = $idkamar  = $rpx[0]['IDRUANG'];
+		  $dpjp =  $rpx[0]['DOKTERPJ'];
+		  $namakamar =  $rpx[0]['namakamar'];
+		  $nott = $rpx[0]['NOTT'];
+		  $kelaskamar = $rpx[0]['kelaskamar'];
+		  $idcarabayar = $rpx[0]['KDCARABAYAR'];
+		  $carabayar =  $rpx[0]['carabayar'];
+		  $kunjungan = ($rpx[0]['PASIENBARU']=='1')?'Baru':'Lama';
+		  $idkelompok_pasien =  $rpx[0]['IDKELOMPOK_PASIEN'];
+		  $cara_masuk = $rpx[0]['KDRUJUK'];
+		  $kelas = $rpx[0]['KELAS_RAWAT'];
+		  $tgl_masukrs_awal = $rpx[0]['TGL_MASUKRS_AWAL'];
+		  $tgl_masukrs = $rpx[0]['TGL_MASUKRS'];
+		  $titipan = $rpx[0]['IS_TITIPAN'];
+		  $kelas_asal = $rpx[0]['KELAS_ASAL'];
+		  $alamat = $rpx[0]['ALAMAT'];
+		  $idkecamatan = $rpx[0]['IDKECAMATAN'];
+		  $status_masuk = $rpx[0]['statusmasuk'];
+		  $status_keluar = $rpx[0]['statuskeluar'];
+	  } else {
+		return redirect()->to(base_url('rawatinap'));
+		  exit();
+	  }
+  } 
+  if ($this->request->getGet('print') && $this->request->getGet('print')=='ok') {
+	 $this->mrajal->update_printcounter_asesmen('t_diagnosakep_ranap',$idxdaftar,$koderm);
+  ?>
+  <script type="text/javascript">
+var lama = 1000000;
+t = null;
+function Tutup(){
+window.print();
+t = setTimeout("self.close()",lama);
+}
+
+</script>
+<body OnLoad="Tutup()">
+<?php
+} else {
+echo '<body>';
+}
+?>
+<div class="page-header">
+
+<?php
+$data=array(); 
+$diag_qry = $this->mranap->asperawat($idxpasien,$idxdaftar,$koderm);		
+foreach ($diag_qry->getResultArray() as $rdata);
+$total_rows = $diag_qry->getNumRows();
+
+$id_diagnosakep = (!empty($rdata['id_diagnosakep']) OR @$rdata['id_diagnosakep']!='')?@$rdata['id_diagnosakep']:'';
+$id_kategori = (!empty($rdata['id_kategori']) OR @$rdata['id_kategori']!='')?@$rdata['id_kategori']:'';
+$id_diagnosis = (!empty($rdata['id_diagnosis']) OR @$rdata['id_diagnosis']!='')?@$rdata['id_diagnosis']:'';
+$id_penyebab =  (!empty($rdata['id_penyebab']) OR @$rdata['id_penyebab']!='')?@$rdata['id_penyebab']:'';
+$id_gejala =  (!empty($rdata['id_gejala']) OR @$rdata['id_gejala']!='')?@$rdata['id_gejala']:'';
+$id_kriteria_luaran =  (!empty($rdata['id_kriteria_luaran']) OR @$rdata['id_kriteria_luaran']!='')?@$rdata['id_kriteria_luaran']:'';
+$id_kriteria_hasil =  (!empty($rdata['id_kriteria_hasil']) OR @$rdata['id_kriteria_hasil']!='')?@$rdata['id_kriteria_hasil']:'';
+$id_int_observasi = (!empty($rdata['id_int_observasi']) OR @$rdata['id_int_observasi']!='')?@$rdata['id_int_observasi']:'';
+$id_int_terapeutik =  (!empty($rdata['id_int_terapeutik']) OR @$rdata['id_int_terapeutik']!='')?@$rdata['id_int_terapeutik']:'';
+$id_int_edukasi =   (!empty($rdata['id_int_edukasi']) OR @$rdata['id_int_edukasi']!='')?@$rdata['id_int_edukasi']:'';
+$id_int_kolaborasi = (!empty($rdata['id_int_kolaborasi']) OR @$rdata['id_int_kolaborasi']!='')?@$rdata['id_int_kolaborasi']:'';
+$TGL_ASESMEN = (!empty($rdata['TGL_ASESMEN']) OR @$rdata['TGL_ASESMEN']!='')?@$rdata['TGL_ASESMEN']:'';
+$id_imp_observasi =  (!empty($rdata['id_imp_observasi']) OR @$rdata['id_imp_observasi']!='')?@$rdata['id_imp_observasi']:'';
+$id_imp_terapeutik = (!empty($rdata['id_imp_terapeutik']) OR @$rdata['id_imp_terapeutik']!='')?@$rdata['id_imp_terapeutik']:'';
+$id_imp_edukasi =   (!empty($rdata['id_imp_edukasi']) OR @$rdata['id_imp_edukasi']!='')?@$rdata['id_imp_edukasi']:'';
+$id_imp_kolaborasi = (!empty($rdata['id_imp_kolaborasi']) OR @$rdata['id_imp_kolaborasi']!='')?@$rdata['id_imp_kolaborasi']:'';
+$jam_mulai = (!empty($rdata['jam_mulai']) OR @$rdata['jam_mulai']!='')?@$rdata['jam_mulai']:date('d-m-Y H:i:s');
+$jam_selesai = (!empty($rdata['jam_selesai']) OR @$rdata['jam_selesai']!='')?@$rdata['jam_selesai']:'';
+$DPJP = (!empty($rdata['DPJP']) OR @$rdata['DPJP']!='')?@$rdata['DPJP']:'';
+$IDKAMAR = (!empty($rdata['IDKAMAR']) OR @$rdata['IDKAMAR']!='')?@$rdata['IDKAMAR']:'';
+$IDUNIT = (!empty($rdata['IDUNIT']) OR @$rdata['IDUNIT']!='')?@$rdata['IDUNIT']:'';
+$CREATED_BY = (!empty($rdata['created_by']) OR @$rdata['created_by']!='')?@$rdata['created_by']:'';
+
+//detail
+$ID_DETAIL = (!empty($rdata['ID_DETAIL']) OR @$rdata['ID_DETAIL']!='')?@$rdata['ID_DETAIL']:'';
+$ANAMNESIS = (!empty($rdata['ANAMNESIS']) OR @$rdata['ANAMNESIS']!='')?@$rdata['ANAMNESIS']:'';
+$AUTO_ANAMNESIS = (!empty($rdata['AUTO_ANAMNESIS']) OR @$rdata['AUTO_ANAMNESIS']!='')?@$rdata['AUTO_ANAMNESIS']:'';
+$HETERO_ANAMNESIS = (!empty($rdata['HETERO_ANAMNESIS']) OR @$rdata['HETERO_ANAMNESIS']!='')?@$rdata['HETERO_ANAMNESIS']:'';
+$HETERO_ANAMNESIS_DARI = (!empty($rdata['HETERO_ANAMNESIS_DARI']) OR @$rdata['HETERO_ANAMNESIS_DARI']!='')?@$rdata['HETERO_ANAMNESIS_DARI']:'';
+$HETERO_ANAMNESIS_HUBUNGAN = (!empty($rdata['HETERO_ANAMNESIS_HUBUNGAN']) OR @$rdata['HETERO_ANAMNESIS_HUBUNGAN']!='')?@$rdata['HETERO_ANAMNESIS_HUBUNGAN']:'';
+$CARA_MASUK = (!empty($rdata['CARA_MASUK']) OR @$rdata['CARA_MASUK']!='')?@$rdata['CARA_MASUK']:'1';
+$RIWAYAT_PENYAKIT = (!empty($rdata['RIWAYAT_PENYAKIT']) OR @$rdata['RIWAYAT_PENYAKIT']!='')?@$rdata['RIWAYAT_PENYAKIT']:'';
+$RIWAYAT_PENGOBATAN = (!empty($rdata['RIWAYAT_PENGOBATAN']) OR @$rdata['RIWAYAT_PENGOBATAN']!='')?@$rdata['RIWAYAT_PENGOBATAN']:'';
+$RIWAYAT_ALERGI = (!empty($rdata['RIWAYAT_ALERGI']) OR @$rdata['RIWAYAT_ALERGI']!='')?@$rdata['RIWAYAT_ALERGI']:'';
+$NIP_PERAWAT = (!empty($rdata['NIP_PERAWAT']) OR @$rdata['NIP_PERAWAT']!='')?@$rdata['NIP_PERAWAT']:'';
+$GCS = (!empty($rdata['GCS']) OR @$rdata['GCS']!='')?@$rdata['GCS']:'';
+$TEKANAN_DARAH = (!empty($rdata['TEKANAN_DARAH']) OR @$rdata['TEKANAN_DARAH']!='')?@$rdata['TEKANAN_DARAH']:'';
+$TEKANAN_DARAH_DIASTOLE= (!empty($rdata['TEKANAN_DARAH_DIASTOLE']) OR @$rdata['TEKANAN_DARAH_DIASTOLE']!='')?@$rdata['TEKANAN_DARAH_DIASTOLE']:'';
+$SPO2 = (!empty($rdata['SPO2']) OR @$rdata['SPO2']!='')?@$rdata['SPO2']:'';
+$TINGGI_BADAN = (!empty($rdata['TINGGI_BADAN']) OR @$rdata['TINGGI_BADAN']!='')?@$rdata['TINGGI_BADAN']:'';
+$BERAT_BADAN = (!empty($rdata['BERAT_BADAN']) OR @$rdata['BERAT_BADAN']!='')?@$rdata['BERAT_BADAN']:'';
+$IMT =  (!empty($rdata['IMT']) OR @$rdata['IMT']!='')?@$rdata['IMT']:'';
+$NADI =   (!empty($rdata['NADI']) OR @$rdata['NADI']!='')?@$rdata['NADI']:'';
+$SUHU =   (!empty($rdata['SUHU']) OR @$rdata['SUHU']!='')?@$rdata['SUHU']:'';
+$PERNAFASAN = (!empty($rdata['PERNAFASAN']) OR @$rdata['PERNAFASAN']!='')?@$rdata['PERNAFASAN']:'';
+$GDS = (!empty($rdata['GDS']) OR @$rdata['GDS']!='')?@$rdata['GDS']:'';
+$NYERI =   (!empty($rdata['NYERI']) OR @$rdata['NYERI']!='')?@$rdata['NYERI']:'';
+$SKALA_NYERI =   (!empty($rdata['SKALA_NYERI']) OR @$rdata['SKALA_NYERI']!='')?@$rdata['SKALA_NYERI']:'';
+$SKOR_NYERI =   (!empty($rdata['SKOR_NYERI']) OR @$rdata['SKOR_NYERI']!='')?@$rdata['SKOR_NYERI']:'';
+$PEMICU_NYERI =   (!empty($rdata['PEMICU_NYERI']) OR @$rdata['PEMICU_NYERI']!='')?@$rdata['PEMICU_NYERI']:'';
+$MENJALAR_NYERI =   (!empty($rdata['MENJALAR_NYERI']) OR @$rdata['MENJALAR_NYERI']!='')?@$rdata['MENJALAR_NYERI']:'';
+$KUALITAS_NYERI =   (!empty($rdata['KUALITAS_NYERI']) OR @$rdata['KUALITAS_NYERI']!='')?@$rdata['KUALITAS_NYERI']:'';
+$FAKTOR_NYERI =   (!empty($rdata['FAKTOR_NYERI']) OR @$rdata['FAKTOR_NYERI']!='')?@$rdata['FAKTOR_NYERI']:'';
+$FREKUENSI_NYERI =   (!empty($rdata['FREKUENSI_NYERI']) OR @$rdata['FREKUENSI_NYERI']!='')?@$rdata['FREKUENSI_NYERI']:'';
+$LAMA_NYERI =   (!empty($rdata['LAMA_NYERI']) OR @$rdata['LAMA_NYERI']!='')?@$rdata['LAMA_NYERI']:'';
+$LOKASI_NYERI =   (!empty($rdata['LOKASI_NYERI']) OR @$rdata['LOKASI_NYERI']!='')?@$rdata['LOKASI_NYERI']:'';
+$SKOR_CPOT =   (!empty($rdata['SKOR_CPOT']) OR @$rdata['SKOR_CPOT']!='')?@$rdata['SKOR_CPOT']:'';
+$RESIKO_MALNUTRISI_1 =   (!empty($rdata['RESIKO_MALNUTRISI_1']) OR @$rdata['RESIKO_MALNUTRISI_1']!='')?@$rdata['RESIKO_MALNUTRISI_1']:'';
+$RESIKO_MALNUTRISI_2 =   (!empty($rdata['RESIKO_MALNUTRISI_2']) OR @$rdata['RESIKO_MALNUTRISI_2']!='')?@$rdata['RESIKO_MALNUTRISI_2']:'';
+$RESIKO_MALNUTRISI_3 =   (!empty($rdata['RESIKO_MALNUTRISI_3']) OR @$rdata['RESIKO_MALNUTRISI_3']!='')?@$rdata['RESIKO_MALNUTRISI_3']:'';
+$RESIKO_MALNUTRISI_4 =   (!empty($rdata['RESIKO_MALNUTRISI_4']) OR @$rdata['RESIKO_MALNUTRISI_4']!='')?@$rdata['RESIKO_MALNUTRISI_4']:'';
+$RESIKO_MALNUTRISI_PENYAKIT =   (!empty($rdata['RESIKO_MALNUTRISI_PENYAKIT']) OR @$rdata['RESIKO_MALNUTRISI_PENYAKIT']!='')?@$rdata['RESIKO_MALNUTRISI_PENYAKIT']:'';
+$RESIKO_MALNUTRISI_SKOR =   (!empty($rdata['RESIKO_MALNUTRISI_SKOR']) OR @$rdata['RESIKO_MALNUTRISI_SKOR']!='')?@$rdata['RESIKO_MALNUTRISI_SKOR']:'';
+$LAIN_LAIN =   (!empty($rdata['LAIN_LAIN']) OR @$rdata['LAIN_LAIN']!='')?@$rdata['LAIN_LAIN']:'';
+$PEMERIKSAAN_PENUNJANG =   (!empty($rdata['PEMERIKSAAN_PENUNJANG']) OR @$rdata['PEMERIKSAAN_PENUNJANG']!='')?@$rdata['PEMERIKSAAN_PENUNJANG']:'';
+$RIWAYAT_OPERASI =   (!empty($rdata['RIWAYAT_OPERASI']) OR @$rdata['RIWAYAT_OPERASI']!='')?@$rdata['RIWAYAT_OPERASI']:'';
+$RIWAYAT_RADIOTERAPI =   (!empty($rdata['RIWAYAT_RADIOTERAPI']) OR @$rdata['RIWAYAT_RADIOTERAPI']!='')?@$rdata['RIWAYAT_RADIOTERAPI']:'';
+$RIWAYAT_KEMOTERAPI =   (!empty($rdata['RIWAYAT_KEMOTERAPI']) OR @$rdata['RIWAYAT_KEMOTERAPI']!='')?@$rdata['RIWAYAT_KEMOTERAPI']:'';
+$NADI_NOTE =   (!empty($rdata['NADI_NOTE']) OR @$rdata['NADI_NOTE']!='')?@$rdata['NADI_NOTE']:'1';
+$KORBAN_KEKERASAN =   (!empty($rdata['KORBAN_KEKERASAN']) OR @$rdata['KORBAN_KEKERASAN']!='')?@$rdata['KORBAN_KEKERASAN']:'0';
+$PERNAH_RANAP =   (!empty($rdata['PERNAH_RANAP']) OR @$rdata['PERNAH_RANAP']!='')?@$rdata['PERNAH_RANAP']:'0';
+$TUMBUHKEMBANG_1 =   (!empty($rdata['TUMBUHKEMBANG_1']) OR @$rdata['TUMBUHKEMBANG_1']!='')?@$rdata['TUMBUHKEMBANG_1']:'';
+$TUMBUHKEMBANG_2 =   (!empty($rdata['TUMBUHKEMBANG_2']) OR @$rdata['TUMBUHKEMBANG_2']!='')?@$rdata['TUMBUHKEMBANG_2']:'';
+$TUMBUHKEMBANG_3 =   (!empty($rdata['TUMBUHKEMBANG_3']) OR @$rdata['TUMBUHKEMBANG_3']!='')?@$rdata['TUMBUHKEMBANG_3']:'';
+$TUMBUHKEMBANG_4 =   (!empty($rdata['TUMBUHKEMBANG_4']) OR @$rdata['TUMBUHKEMBANG_4']!='')?@$rdata['TUMBUHKEMBANG_4']:'';
+$TUMBUHKEMBANG_5 =   (!empty($rdata['TUMBUHKEMBANG_5']) OR @$rdata['TUMBUHKEMBANG_5']!='')?@$rdata['TUMBUHKEMBANG_5']:'';
+$TUMBUHKEMBANG_6 =   (!empty($rdata['TUMBUHKEMBANG_6']) OR @$rdata['TUMBUHKEMBANG_6']!='')?@$rdata['TUMBUHKEMBANG_6']:'';
+$TUMBUHKEMBANG_7 =   (!empty($rdata['TUMBUHKEMBANG_7']) OR @$rdata['TUMBUHKEMBANG_7']!='')?@$rdata['TUMBUHKEMBANG_7']:'';
+$TUMBUHKEMBANG_8 =   (!empty($rdata['TUMBUHKEMBANG_8']) OR @$rdata['TUMBUHKEMBANG_8']!='')?@$rdata['TUMBUHKEMBANG_8']:'';
+$TUMBUHKEMBANG_9 =   (!empty($rdata['TUMBUHKEMBANG_9']) OR @$rdata['TUMBUHKEMBANG_9']!='')?@$rdata['TUMBUHKEMBANG_9']:'';
+$TUMBUHKEMBANG_10 =   (!empty($rdata['TUMBUHKEMBANG_10']) OR @$rdata['TUMBUHKEMBANG_10']!='')?@$rdata['TUMBUHKEMBANG_10']:'';
+$TUMBUHKEMBANG_11 =   (!empty($rdata['TUMBUHKEMBANG_11']) OR @$rdata['TUMBUHKEMBANG_11']!='')?@$rdata['TUMBUHKEMBANG_11']:'';
+$TUMBUHKEMBANG_12 =   (!empty($rdata['TUMBUHKEMBANG_12']) OR @$rdata['TUMBUHKEMBANG_12']!='')?@$rdata['TUMBUHKEMBANG_12']:'';
+$TUMBUHKEMBANG_13 =   (!empty($rdata['TUMBUHKEMBANG_13']) OR @$rdata['TUMBUHKEMBANG_13']!='')?@$rdata['TUMBUHKEMBANG_13']:'';
+$TUMBUHKEMBANG_14 =   (!empty($rdata['TUMBUHKEMBANG_14']) OR @$rdata['TUMBUHKEMBANG_14']!='')?@$rdata['TUMBUHKEMBANG_14']:'';
+$TUMBUHKEMBANG_15 =   (!empty($rdata['TUMBUHKEMBANG_15']) OR @$rdata['TUMBUHKEMBANG_15']!='')?@$rdata['TUMBUHKEMBANG_15']:'';
+$MASALAH_PSIKOLOGIS_1 =   (!empty($rdata['MASALAH_PSIKOLOGIS_1']) OR @$rdata['MASALAH_PSIKOLOGIS_1']!='')?@$rdata['MASALAH_PSIKOLOGIS_1']:'';
+$MASALAH_PSIKOLOGIS_2 =   (!empty($rdata['MASALAH_PSIKOLOGIS_2']) OR @$rdata['MASALAH_PSIKOLOGIS_2']!='')?@$rdata['MASALAH_PSIKOLOGIS_2']:'';
+$MASALAH_PSIKOLOGIS_3 =   (!empty($rdata['MASALAH_PSIKOLOGIS_3']) OR @$rdata['MASALAH_PSIKOLOGIS_3']!='')?@$rdata['MASALAH_PSIKOLOGIS_3']:'';
+$MASALAH_PSIKOLOGIS_4 =   (!empty($rdata['MASALAH_PSIKOLOGIS_4']) OR @$rdata['MASALAH_PSIKOLOGIS_4']!='')?@$rdata['MASALAH_PSIKOLOGIS_4']:'';
+$MASALAH_PSIKOLOGIS_5 =   (!empty($rdata['MASALAH_PSIKOLOGIS_5']) OR @$rdata['MASALAH_PSIKOLOGIS_5']!='')?@$rdata['MASALAH_PSIKOLOGIS_5']:'';
+$MASALAH_PSIKOLOGIS_6 =   (!empty($rdata['MASALAH_PSIKOLOGIS_6']) OR @$rdata['MASALAH_PSIKOLOGIS_6']!='')?@$rdata['MASALAH_PSIKOLOGIS_6']:'';
+$MASALAH_PSIKOLOGIS_7 =   (!empty($rdata['MASALAH_PSIKOLOGIS_7']) OR @$rdata['MASALAH_PSIKOLOGIS_7']!='')?@$rdata['MASALAH_PSIKOLOGIS_7']:'';
+$MASALAH_PSIKOLOGIS_8 =   (!empty($rdata['MASALAH_PSIKOLOGIS_8']) OR @$rdata['MASALAH_PSIKOLOGIS_8']!='')?@$rdata['MASALAH_PSIKOLOGIS_8']:'';
+
+$MASALAH_SOSIAL_1 =   (!empty($rdata['MASALAH_SOSIAL_1']) OR @$rdata['MASALAH_SOSIAL_1']!='')?@$rdata['MASALAH_SOSIAL_1']:'';
+$MASALAH_SOSIAL_2 =   (!empty($rdata['MASALAH_SOSIAL_2']) OR @$rdata['MASALAH_SOSIAL_2']!='')?@$rdata['MASALAH_SOSIAL_2']:'';
+$MASALAH_SOSIAL_3 =   (!empty($rdata['MASALAH_SOSIAL_3']) OR @$rdata['MASALAH_SOSIAL_3']!='')?@$rdata['MASALAH_SOSIAL_3']:'';
+$MASALAH_SOSIAL_4 =   (!empty($rdata['MASALAH_SOSIAL_4']) OR @$rdata['MASALAH_SOSIAL_4']!='')?@$rdata['MASALAH_SOSIAL_4']:'';
+$MASALAH_SPIRITUAL_1 =   (!empty($rdata['MASALAH_SPIRITUAL_1']) OR @$rdata['MASALAH_SPIRITUAL_1']!='')?@$rdata['MASALAH_SPIRITUAL_1']:'';
+$MASALAH_SPIRITUAL_2 =   (!empty($rdata['MASALAH_SPIRITUAL_2']) OR @$rdata['MASALAH_SPIRITUAL_2']!='')?@$rdata['MASALAH_SPIRITUAL_2']:'';
+$MASALAH_SPIRITUAL_3 =   (!empty($rdata['MASALAH_SPIRITUAL_3']) OR @$rdata['MASALAH_SPIRITUAL_3']!='')?@$rdata['MASALAH_SPIRITUAL_3']:'';
+$MASALAH_SPIRITUAL_4 =   (!empty($rdata['MASALAH_SPIRITUAL_4']) OR @$rdata['MASALAH_SPIRITUAL_4']!='')?@$rdata['MASALAH_SPIRITUAL_4']:'';
+$MASALAH_SPIRITUAL_5 =   (!empty($rdata['MASALAH_SPIRITUAL_5']) OR @$rdata['MASALAH_SPIRITUAL_5']!='')?@$rdata['MASALAH_SPIRITUAL_5']:'';
+$MASALAH_EKONOMI_1 =   (!empty($rdata['MASALAH_EKONOMI_1']) OR @$rdata['MASALAH_EKONOMI_1']!='')?@$rdata['MASALAH_EKONOMI_1']:'';
+$MASALAH_EKONOMI_2 =   (!empty($rdata['MASALAH_EKONOMI_2']) OR @$rdata['MASALAH_EKONOMI_2']!='')?@$rdata['MASALAH_EKONOMI_2']:'';
+$MASALAH_BUDAYA_1 =   (!empty($rdata['MASALAH_BUDAYA_1']) OR @$rdata['MASALAH_BUDAYA_1']!='')?@$rdata['MASALAH_BUDAYA_1']:'';
+$MASALAH_BUDAYA_2 =   (!empty($rdata['MASALAH_BUDAYA_2']) OR @$rdata['MASALAH_BUDAYA_2']!='')?@$rdata['MASALAH_BUDAYA_2']:''; 
+
+$BREATHING_1 =   (!empty($rdata['BREATHING_1']) OR @$rdata['BREATHING_1']!='')?@$rdata['BREATHING_1']:'';
+$BREATHING_2 =   (!empty($rdata['BREATHING_2']) OR @$rdata['BREATHING_2']!='')?@$rdata['BREATHING_2']:'';
+$BREATHING_3 =   (!empty($rdata['BREATHING_3']) OR @$rdata['BREATHING_3']!='')?@$rdata['BREATHING_3']:'';
+$BREATHING_4 =   (!empty($rdata['BREATHING_4']) OR @$rdata['BREATHING_4']!='')?@$rdata['BREATHING_4']:'';
+$BREATHING_5 =   (!empty($rdata['BREATHING_5']) OR @$rdata['BREATHING_5']!='')?@$rdata['BREATHING_5']:'';
+$BREATHING_6 =   (!empty($rdata['BREATHING_6']) OR @$rdata['BREATHING_6']!='')?@$rdata['BREATHING_6']:'';
+$BREATHING_7 =   (!empty($rdata['BREATHING_7']) OR @$rdata['BREATHING_7']!='')?@$rdata['BREATHING_7']:'';
+$BREATHING_8 =   (!empty($rdata['BREATHING_8']) OR @$rdata['BREATHING_8']!='')?@$rdata['BREATHING_8']:'';
+$BLOOD_1 =   (!empty($rdata['BLOOD_1']) OR @$rdata['BLOOD_1']!='')?@$rdata['BLOOD_1']:'';
+$BLOOD_2 =   (!empty($rdata['BLOOD_2']) OR @$rdata['BLOOD_2']!='')?@$rdata['BLOOD_2']:'';
+$BLOOD_3 =   (!empty($rdata['BLOOD_3']) OR @$rdata['BLOOD_3']!='')?@$rdata['BLOOD_3']:'';
+$BLOOD_4 =   (!empty($rdata['BLOOD_4']) OR @$rdata['BLOOD_4']!='')?@$rdata['BLOOD_4']:'';
+$BLOOD_5 =   (!empty($rdata['BLOOD_5']) OR @$rdata['BLOOD_5']!='')?@$rdata['BLOOD_5']:'';
+$BLOOD_6 =   (!empty($rdata['BLOOD_6']) OR @$rdata['BLOOD_6']!='')?@$rdata['BLOOD_6']:'';
+$BLOOD_7 =   (!empty($rdata['BLOOD_7']) OR @$rdata['BLOOD_7']!='')?@$rdata['BLOOD_7']:'';
+$BLOOD_8 =   (!empty($rdata['BLOOD_8']) OR @$rdata['BLOOD_8']!='')?@$rdata['BLOOD_8']:'';
+$BLOOD_9 =   (!empty($rdata['BLOOD_9']) OR @$rdata['BLOOD_9']!='')?@$rdata['BLOOD_9']:'';
+$BLOOD_10 =   (!empty($rdata['BLOOD_10']) OR @$rdata['BLOOD_10']!='')?@$rdata['BLOOD_10']:'';
+$BLOOD_11 =   (!empty($rdata['BLOOD_11']) OR @$rdata['BLOOD_11']!='')?@$rdata['BLOOD_11']:'';
+$BLOOD_12 =   (!empty($rdata['BLOOD_12']) OR @$rdata['BLOOD_12']!='')?@$rdata['BLOOD_12']:'';
+$BRAIN_1 =   (!empty($rdata['BRAIN_1']) OR @$rdata['BRAIN_1']!='')?@$rdata['BRAIN_1']:'';
+$BRAIN_2 =   (!empty($rdata['BRAIN_2']) OR @$rdata['BRAIN_2']!='')?@$rdata['BRAIN_2']:'';
+$BRAIN_3 =   (!empty($rdata['BRAIN_3']) OR @$rdata['BRAIN_3']!='')?@$rdata['BRAIN_3']:'';
+$BRAIN_4 =   (!empty($rdata['BRAIN_4']) OR @$rdata['BRAIN_4']!='')?@$rdata['BRAIN_4']:'';
+$BRAIN_5 =   (!empty($rdata['BRAIN_5']) OR @$rdata['BRAIN_5']!='')?@$rdata['BRAIN_5']:'';
+$BRAIN_6 =   (!empty($rdata['BRAIN_6']) OR @$rdata['BRAIN_6']!='')?@$rdata['BRAIN_6']:'';
+$BRAIN_7 =   (!empty($rdata['BRAIN_7']) OR @$rdata['BRAIN_7']!='')?@$rdata['BRAIN_7']:'';
+$BRAIN_8 =   (!empty($rdata['BRAIN_8']) OR @$rdata['BRAIN_8']!='')?@$rdata['BRAIN_8']:'';
+$BRAIN_9 =   (!empty($rdata['BRAIN_9']) OR @$rdata['BRAIN_9']!='')?@$rdata['BRAIN_9']:'';
+$BRAIN_10 =   (!empty($rdata['BRAIN_10']) OR @$rdata['BRAIN_10']!='')?@$rdata['BRAIN_10']:'';
+$BRAIN_11 =   (!empty($rdata['BRAIN_11']) OR @$rdata['BRAIN_11']!='')?@$rdata['BRAIN_11']:'';
+$BRAIN_12 =   (!empty($rdata['BRAIN_12']) OR @$rdata['BRAIN_12']!='')?@$rdata['BRAIN_12']:'';
+$BRAIN_13 =   (!empty($rdata['BRAIN_13']) OR @$rdata['BRAIN_13']!='')?@$rdata['BRAIN_13']:'';
+$BRAIN_14 =   (!empty($rdata['BRAIN_14']) OR @$rdata['BRAIN_14']!='')?@$rdata['BRAIN_14']:'';
+$BRAIN_15 =   (!empty($rdata['BRAIN_15']) OR @$rdata['BRAIN_15']!='')?@$rdata['BRAIN_15']:'';
+$BRAIN_16 =   (!empty($rdata['BRAIN_16']) OR @$rdata['BRAIN_16']!='')?@$rdata['BRAIN_16']:'';
+$BRAIN_17 =   (!empty($rdata['BRAIN_17']) OR @$rdata['BRAIN_17']!='')?@$rdata['BRAIN_17']:'';
+$BRAIN_18 =   (!empty($rdata['BRAIN_18']) OR @$rdata['BRAIN_18']!='')?@$rdata['BRAIN_18']:'';
+$BLADDER_1 =   (!empty($rdata['BLADDER_1']) OR @$rdata['BLADDER_1']!='')?@$rdata['BLADDER_1']:'';
+$BLADDER_2 =   (!empty($rdata['BLADDER_2']) OR @$rdata['BLADDER_2']!='')?@$rdata['BLADDER_2']:'';
+$BLADDER_3 =   (!empty($rdata['BLADDER_3']) OR @$rdata['BLADDER_3']!='')?@$rdata['BLADDER_3']:'';
+$BLADDER_4 =   (!empty($rdata['BLADDER_4']) OR @$rdata['BLADDER_4']!='')?@$rdata['BLADDER_4']:'';
+$BLADDER_5 =   (!empty($rdata['BLADDER_5']) OR @$rdata['BLADDER_5']!='')?@$rdata['BLADDER_5']:'';
+$BOWEL_1 =   (!empty($rdata['BOWEL_1']) OR @$rdata['BOWEL_1']!='')?@$rdata['BOWEL_1']:'';
+$BOWEL_2 =   (!empty($rdata['BOWEL_2']) OR @$rdata['BOWEL_2']!='')?@$rdata['BOWEL_2']:'';
+$BOWEL_3 =   (!empty($rdata['BOWEL_3']) OR @$rdata['BOWEL_3']!='')?@$rdata['BOWEL_3']:'';
+$BOWEL_4 =   (!empty($rdata['BOWEL_4']) OR @$rdata['BOWEL_4']!='')?@$rdata['BOWEL_4']:'';
+$BOWEL_5 =   (!empty($rdata['BOWEL_5']) OR @$rdata['BOWEL_5']!='')?@$rdata['BOWEL_5']:'';
+$BOWEL_6 =   (!empty($rdata['BOWEL_6']) OR @$rdata['BOWEL_6']!='')?@$rdata['BOWEL_6']:'';
+$BOWEL_7 =   (!empty($rdata['BOWEL_7']) OR @$rdata['BOWEL_7']!='')?@$rdata['BOWEL_7']:'';
+$BOWEL_8 =   (!empty($rdata['BOWEL_8']) OR @$rdata['BOWEL_8']!='')?@$rdata['BOWEL_8']:'';
+$BOWEL_9 =   (!empty($rdata['BOWEL_9']) OR @$rdata['BOWEL_9']!='')?@$rdata['BOWEL_9']:'';
+$BOWEL_10 =   (!empty($rdata['BOWEL_10']) OR @$rdata['BOWEL_10']!='')?@$rdata['BOWEL_10']:'';
+$BOWEL_11 =   (!empty($rdata['BOWEL_11']) OR @$rdata['BOWEL_11']!='')?@$rdata['BOWEL_11']:'';
+$BOWEL_12 =   (!empty($rdata['BOWEL_12']) OR @$rdata['BOWEL_12']!='')?@$rdata['BOWEL_12']:'';
+$BOWEL_13 =   (!empty($rdata['BOWEL_13']) OR @$rdata['BOWEL_13']!='')?@$rdata['BOWEL_13']:'';
+$BOWEL_14 =   (!empty($rdata['BOWEL_14']) OR @$rdata['BOWEL_14']!='')?@$rdata['BOWEL_14']:'';
+$BOWEL_15 =   (!empty($rdata['BOWEL_15']) OR @$rdata['BOWEL_15']!='')?@$rdata['BOWEL_15']:'';
+
+$BONE_1 =   (!empty($rdata['BONE_1']) OR @$rdata['BONE_1']!='')?@$rdata['BONE_1']:'';
+$BONE_2 =   (!empty($rdata['BONE_2']) OR @$rdata['BONE_2']!='')?@$rdata['BONE_2']:'';
+$BONE_3 =   (!empty($rdata['BONE_3']) OR @$rdata['BONE_3']!='')?@$rdata['BONE_3']:'';
+$BONE_4 =   (!empty($rdata['BONE_4']) OR @$rdata['BONE_4']!='')?@$rdata['BONE_4']:'';
+$BONE_5 =   (!empty($rdata['BONE_5']) OR @$rdata['BONE_5']!='')?@$rdata['BONE_5']:'';    
+$BONE_6 =   (!empty($rdata['BONE_6']) OR @$rdata['BONE_6']!='')?@$rdata['BONE_6']:'';
+$BONE_7 =   (!empty($rdata['BONE_7']) OR @$rdata['BONE_7']!='')?@$rdata['BONE_7']:'';
+$BONE_8 =   (!empty($rdata['BONE_8']) OR @$rdata['BONE_8']!='')?@$rdata['BONE_8']:'';
+$BONE_9 =   (!empty($rdata['BONE_9']) OR @$rdata['BONE_9']!='')?@$rdata['BONE_9']:'';
+$BONE_10 =   (!empty($rdata['BONE_10']) OR @$rdata['BONE_10']!='')?@$rdata['BONE_10']:'';
+
+$DOWNSCORE_1 =   (!empty($rdata['DOWNSCORE_1']) OR @$rdata['DOWNSCORE_1']!='')?@$rdata['DOWNSCORE_1']:'';
+$DOWNSCORE_2 =   (!empty($rdata['DOWNSCORE_2']) OR @$rdata['DOWNSCORE_2']!='')?@$rdata['DOWNSCORE_2']:'';
+$DOWNSCORE_3 =   (!empty($rdata['DOWNSCORE_3']) OR @$rdata['DOWNSCORE_3']!='')?@$rdata['DOWNSCORE_3']:'';
+$DOWNSCORE_4 =   (!empty($rdata['DOWNSCORE_4']) OR @$rdata['DOWNSCORE_4']!='')?@$rdata['DOWNSCORE_4']:'';
+$DOWNSCORE_5 =   (!empty($rdata['DOWNSCORE_5']) OR @$rdata['DOWNSCORE_5']!='')?@$rdata['DOWNSCORE_5']:'';
+$DOWNSCORE_SKOR =   (!empty($rdata['DOWNSCORE_SKOR']) OR @$rdata['DOWNSCORE_SKOR']!='')?@$rdata['DOWNSCORE_SKOR']:'';
+$HUMTY_1 =   (!empty($rdata['HUMTY_1']) OR @$rdata['HUMTY_1']!='')?@$rdata['HUMTY_1']:''; 
+$HUMTY_2 =   (!empty($rdata['HUMTY_2']) OR @$rdata['HUMTY_2']!='')?@$rdata['HUMTY_2']:'';
+$HUMTY_3 =   (!empty($rdata['HUMTY_3']) OR @$rdata['HUMTY_3']!='')?@$rdata['HUMTY_3']:'';
+$HUMTY_4 =   (!empty($rdata['HUMTY_4']) OR @$rdata['HUMTY_4']!='')?@$rdata['HUMTY_4']:'';
+$HUMTY_5 =   (!empty($rdata['HUMTY_5']) OR @$rdata['HUMTY_5']!='')?@$rdata['HUMTY_5']:'';
+$HUMTY_6 =   (!empty($rdata['HUMTY_6']) OR @$rdata['HUMTY_6']!='')?@$rdata['HUMTY_6']:'';  
+$HUMTY_7 =   (!empty($rdata['HUMTY_7']) OR @$rdata['HUMTY_7']!='')?@$rdata['HUMTY_7']:'';
+$HUMTY_SKOR =   (!empty($rdata['HUMTY_SKOR']) OR @$rdata['HUMTY_SKOR']!='')?@$rdata['HUMTY_SKOR']:'';
+$RISIKO_INFEKSIUS =   (!empty($rdata['RISIKO_INFEKSIUS']) OR @$rdata['RISIKO_INFEKSIUS']!='')?@$rdata['RISIKO_INFEKSIUS']:'';
+$EWS_1 =   (!empty($rdata['EWS_1']) OR @$rdata['EWS_1']!='')?@$rdata['EWS_1']:'';
+$EWS_2 =   (!empty($rdata['EWS_2']) OR @$rdata['EWS_2']!='')?@$rdata['EWS_2']:'';
+$EWS_3 =   (!empty($rdata['EWS_3']) OR @$rdata['EWS_3']!='')?@$rdata['EWS_3']:'';
+$EWS_4 =   (!empty($rdata['EWS_4']) OR @$rdata['EWS_4']!='')?@$rdata['EWS_4']:'';
+$EWS_5 =   (!empty($rdata['EWS_5']) OR @$rdata['EWS_5']!='')?@$rdata['EWS_5']:'';
+$EWS_6 =   (!empty($rdata['EWS_6']) OR @$rdata['EWS_6']!='')?@$rdata['EWS_6']:'';
+$EWS_7 =   (!empty($rdata['EWS_7']) OR @$rdata['EWS_7']!='')?@$rdata['EWS_7']:'';
+$EWS_8 =   (!empty($rdata['EWS_8']) OR @$rdata['EWS_8']!='')?@$rdata['EWS_8']:'';
+$EWS_9 =   (!empty($rdata['EWS_9']) OR @$rdata['EWS_9']!='')?@$rdata['EWS_9']:'';
+$EWS_SKOR =   (!empty($rdata['EWS_SKOR']) OR @$rdata['EWS_SKOR']!='')?@$rdata['EWS_SKOR']:'';
+$DISCPLAN_1 =   (!empty($rdata['DISCPLAN_1']) OR @$rdata['DISCPLAN_1']!='')?@$rdata['DISCPLAN_1']:'0';
+$DISCPLAN_2 =   (!empty($rdata['DISCPLAN_2']) OR @$rdata['DISCPLAN_2']!='')?@$rdata['DISCPLAN_2']:'';
+$DISCPLAN_3 =   (!empty($rdata['DISCPLAN_3']) OR @$rdata['DISCPLAN_3']!='')?@$rdata['DISCPLAN_3']:'';
+$DISCPLAN_4 =   (!empty($rdata['DISCPLAN_4']) OR @$rdata['DISCPLAN_4']!='')?@$rdata['DISCPLAN_4']:'';
+$DISCPLAN_5 =   (!empty($rdata['DISCPLAN_5']) OR @$rdata['DISCPLAN_5']!='')?@$rdata['DISCPLAN_5']:'';
+$EDUKASI_1 =   (!empty($rdata['EDUKASI_1']) OR @$rdata['EDUKASI_1']!='')?@$rdata['EDUKASI_1']:'0';
+$EDUKASI_2 =   (!empty($rdata['EDUKASI_2']) OR @$rdata['EDUKASI_2']!='')?@$rdata['EDUKASI_2']:'';
+$EDUKASI_3 =   (!empty($rdata['EDUKASI_3']) OR @$rdata['EDUKASI_3']!='')?@$rdata['EDUKASI_3']:'1';
+$EDUKASI_4 =   (!empty($rdata['EDUKASI_4']) OR @$rdata['EDUKASI_4']!='')?@$rdata['EDUKASI_4']:'0';
+$EDUKASI_5 =   (!empty($rdata['EDUKASI_5']) OR @$rdata['EDUKASI_5']!='')?@$rdata['EDUKASI_5']:'0';
+$EDUKASI_6 =   (!empty($rdata['EDUKASI_6']) OR @$rdata['EDUKASI_6']!='')?@$rdata['EDUKASI_6']:'';
+$EDUKASI_7 =   (!empty($rdata['EDUKASI_7']) OR @$rdata['EDUKASI_7']!='')?@$rdata['EDUKASI_7']:'';
+$EDUKASI_8 =   (!empty($rdata['EDUKASI_8']) OR @$rdata['EDUKASI_8']!='')?@$rdata['EDUKASI_8']:'';
+$EDUKASI_9 =   (!empty($rdata['EDUKASI_9']) OR @$rdata['EDUKASI_9']!='')?@$rdata['EDUKASI_9']:'';
+$EDUKASI_10 =   (!empty($rdata['EDUKASI_10']) OR @$rdata['EDUKASI_10']!='')?@$rdata['EDUKASI_10']:'';
+$BAHASA_DAERAH =   (!empty($rdata['BAHASA_DAERAH']) OR @$rdata['BAHASA_DAERAH']!='')?@$rdata['BAHASA_DAERAH']:'';
+$BAHASA_LAIN =   (!empty($rdata['BAHASA_LAIN']) OR @$rdata['BAHASA_LAIN']!='')?@$rdata['BAHASA_LAIN']:'';
+$NAMA_PENERIMA_EDUKASI =   (!empty($rdata['NAMA_PENERIMA_EDUKASI']) OR @$rdata['NAMA_PENERIMA_EDUKASI']!='')?@$rdata['NAMA_PENERIMA_EDUKASI']:'';
+$TTD_PASIEN_KELUARGA =   (!empty($rdata['TTD_PASIEN_KELUARGA']) OR @$rdata['TTD_PASIEN_KELUARGA']!='')?@$rdata['TTD_PASIEN_KELUARGA']:'';
+$TGL_DPJP =   (!empty($rdata['TGL_DPJP']) OR @$rdata['TGL_DPJP']!='')?@$rdata['TGL_DPJP']:date('d-m-Y H:i:s');
+$ASAL_MASUK =   (!empty($rdata['ASAL_MASUK']) OR @$rdata['ASAL_MASUK']!='')?@$rdata['ASAL_MASUK']:'2';
+$IDRESEP =   (!empty($rdata['IDRESEP']) OR @$rdata['IDRESEP']!='')?@$rdata['IDRESEP']:'';
+$IDRESEP_RACIKAN =   (!empty($rdata['IDRESEP_RACIKAN']) OR @$rdata['IDRESEP_RACIKAN']!='')?@$rdata['IDRESEP_RACIKAN']:'';
+$PENUNJANG_RADIOLOGI = (!empty($rdata['PENUNJANG_RADIOLOGI']) OR @$rdata['PENUNJANG_RADIOLOGI']!='')?@$rdata['PENUNJANG_RADIOLOGI']:'';
+$PENUNJANG_ECG = (!empty($rdata['PENUNJANG_ECG']) OR @$rdata['PENUNJANG_ECG']!='')?@$rdata['PENUNJANG_ECG']:'';
+$_arrvar_perawat_anak =['FLACC_WAJAH','FLACC_KAKI','FLACC_AKTIFITAS','FLACC_MENANGIS','FLACC_BERSUARA','FLACC_SKOR','VAKSIN_ULANG','MINUM_ASI','TUMBUH_KEMBANG'];
+foreach ( $_arrvar_perawat_anak as $val) :  
+				${$val} = (!empty($rdata[''.$val.'']) OR @$rdata[''.$val.'']!='')?@$rdata[''.$val.'']:'';
+endforeach;	
+include APPPATH.'Views/inc.header_label.php'; ?>
+
+ <table width="100%" border="0" cellpadding="2" cellspacing="0" class="font11">
+ <tr> 
+    <td align="right">
+       <?=$koderm?> &nbsp; &nbsp;
+    </td>
+ </tr>
+  <tr>
+    <td align="center">
+           <span class="font14" align="center"><strong><u>ASESMEN KEPERAWATAN RAWAT INAP NEONATUS<u></strong></span> 
+    </td>
+  </tr>
+</table>   
+<p>&nbsp;</p>  
+  
+</div>
+<table width="100%">
+<thead>
+		<tr>
+			<td>
+				<!--place holder for the fixed-position header-->
+				<div class="page-header-space"></div>
+			</td>
+		</tr>
+	</thead>
+
+	<tbody>
+		<tr>
+			<td>  
+			<div class="page">  
+    
+<table width="100%" border="0">
+			<tbody>
+				<tr>
+					<td width="10%">Kamar / NOTT</td>
+					<td width="25%">: <?=$namakamar?> / <?=$nott?></td>
+					<td width="10%">Tgl MRS</td>
+					<td width="20%">: <?=dateformatindo($tgl_masukrs_awal)?></td>
+					<td width="10%">Cara Bayar</td>
+					<td width="25%">: <?=$carabayar?></td>
+				</tr>
+			</tbody>
+</table>
+<table  width="100%" cellspacing="0" cellpadding="2" border="1">
+		<tr>
+			<td width="20%" bgcolor="#DADADA"><strong>DIISI OLEH PERAWAT</strong></td>
+			<td>Tanggal :<?=$jam_mulai?> s/d  <?=$jam_selesai?>
+			Pemeriksa : 
+               
+								  <?php
+								 $qd = $this->mranap->perawat_x_diagnosis($idxdaftar,$koderm);
+								
+								 $cekrow = $qd->getNumRows();
+								 foreach ($qd->getResultArray() as $rd);
+								 if ($cekrow > 0 ) {
+								     if (trim($rd['created_by'])=='0' && (session()->get('idprofesi')==6 OR session()->get('idprofesi')==3)) {
+									    echo session()->get('nama');
+									 } else if (trim($rd['created_by'])!='0') {
+                    					echo $this->simrs->get_nama_karyawan($rd['created_by']);
+									 } 
+									 
+								  } else if ($cekrow==0 ) {
+								    if (session()->get('idprofesi')==6 OR session()->get('idprofesi')==3) { 
+								    echo session()->get('nama');
+									  } else {
+									   echo 'Belum Ada Perawat / Bidan Yang Menangani';
+									  }
+								  }
+								 ?>
+                         
+            
+			</td>
+		</tr>	 
+</table>	 
+				
+<table width="100%" cellspacing="0" cellpadding="2" border="1">
+	<tr>
+	  <td width="15%">Cara Masuk</td>
+	  <td width="35%"><?php 
+				$array_item =['Jalan tanpa bantuan'=>'1','Digendong'=>'2','Kursi roda'=>'3','Brankard'=>'4','Box Transfer'=>'5'];
+				echo extract_radio_single_1($CARA_MASUK, $array_item);
+		  
+		  ?></td>
+	  <td width="15%">Asal Masuk</td>
+	  <td width="35%"><?php $_arrasalmasuk = array('IGD'=>'2','Klinik Rawat Jalan'=>'3','Perinatologi'=>'9'); 
+		  echo extract_radio_single_1($ASAL_MASUK, $_arrasalmasuk);
+		  
+		  ?></td>
+  </tr>
+
+</table>	
+<?php include (APPPATH."Views/ranap/prints/inc.anamnesis.php"); ?>
+<?php include (APPPATH."Views/ranap/prints/inc.tumbuhkembang.php"); ?>
+<?php include (APPPATH."Views/ranap/prints/inc.psiko_sosial_neonatus.php"); ?>
+<?php include (APPPATH."Views/ranap/prints/inc.ttv.php"); ?>
+<?php include (APPPATH."Views/ranap/prints/inc.breathing.php"); ?>
+<?php include (APPPATH."Views/ranap/prints/inc.blood.php"); ?>
+<?php include (APPPATH."Views/ranap/prints/inc.brain_neonatus.php"); ?>
+<?php include (APPPATH."Views/ranap/prints/inc.bladder.php"); ?>
+<?php include (APPPATH."Views/ranap/prints/inc.bowel_neonatus.php"); ?>
+<?php include (APPPATH."Views/ranap/prints/inc.bone_neonatus.php"); ?>
+<?php include (APPPATH."Views/ranap/prints/inc.flacc.php"); ?>
+ <table border="1" cellpadding="2" cellspacing="0" class="font11" width="100%">
+    <tr>
+      <td>Untuk pasien tidak sadar (GCS < 15 ) lakukan skrining dan asesmen menggunakan CPOT (Critical Care Observation Tool) <br>
+				Skor CPOT : <?=$SKOR_CPOT?>
+				</td>
+    </tr>
+</table>
+
+<table border="1" cellpadding="2" cellspacing="0" class="font11" width="100%">
+    <tr>
+      <td width="20"><strong>Asesmen  Nutrisi, Fungsional, dan Risiko Jatuh</strong></td>
+    </tr>
+</table>
+<?php include (APPPATH."Views/ranap/prints/inc.strong_kid.php"); ?>
+ <?php include (APPPATH."Views/ranap/prints/inc.humty.php"); ?>
+
+
+ <table border="1" cellpadding="2" cellspacing="0" class="font11" width="100%">
+  <tr>
+    <td width="40%"><strong>Risiko menular atau infeksius</strong><br>pasien dengan penyakit menular atau infeksius</td>
+		<td><?php echo yesno($RISIKO_INFEKSIUS); 
+		if ($RISIKO_INFEKSIUS=='1') { echo '<strong>( lanjutkan asesmen pasien risiko menular, RM 141 )</strong>'; } ?></td>
+  </tr>
+</table>	
+<?php include (APPPATH."Views/ranap/prints/inc.neonatal_ews.php"); ?>
+<?php include (APPPATH."Views/ranap/prints/inc.down_score.php"); ?>
+<?php include (APPPATH."Views/ranap/prints/inc.discharge_edukasi.php"); ?>
+<?php include (APPPATH."Views/ranap/prints/inc.perawat_penunjang.php"); ?>
+<?php include (APPPATH."Views/ranap/prints/inc.print_askep_1.php"); ?>
+<table border="1" cellpadding="2" cellspacing="0" class="font11" width="100%">
+		<tr>
+    <td width="15%">Dilaporkan ke DPJP, pada tanggal</td>
+    <td width="35%"><?=date_saveto_db($TGL_DPJP)?></td>
+    <td width="15%">DPJP</td>
+    <td width="35%"><?php if ($DPJP!=''): echo $this->simrs->dsp_ttd_small($DPJP).'<br>'; echo $this->simrs->get_nama_karyawan($DPJP); endif;?></td>
+  </tr>
+</table>	
+<p>&nbsp;</p>
+
+
+
+
+<table width="100%" border="0" cellpadding="2" cellspacing="0" class="font11">
+    <tr>
+        <td align="center">
+        ID PASIEN <br><img alt="<?=$idxpasien?>" src="<?=base_url()?>cetak/cetak_barcode?codetype=Code39&size=50&text=<?=$idxpasien?>" width="150"/>
+        </td>
+        <td width="30%" align="center" valign="top">
+         Kepanjen, <?=date('d-m-Y')?><br>
+         Perawat Pemeriksa,<br>
+         <?php
+            if ($CREATED_BY!='') :
+				    echo '<p>'.$this->simrs->dsp_ttd_large($CREATED_BY).'</p>';			 
+            echo '('.$this->simrs->get_nama_karyawan($CREATED_BY).')';
+            endif; 
+				?>
+        </td>
+    </tr>
+</table>
+<br>
+ <div class="font9"><em>dicetak ke-<?php echo $this->mranap->asperawat_print_counter($idxpasien,$idxdaftar,$koderm); ?> oleh:<?=session()->get('nama')?> tgl. <?=datenow()?> </em></div>
+      </div>
+	 </td>
+	</tr>
+</tbody>
+</table>
+</body>
+</html>	

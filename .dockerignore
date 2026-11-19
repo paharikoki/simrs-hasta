@@ -1,0 +1,21 @@
+# Direktori berat / tidak perlu masuk build context
+.git
+node_modules
+*/node_modules
+writable/cache/*
+writable/logs/*
+writable/session/*
+writable/debugbar/*
+
+# Dump database (ratusan MB) - di-mount sebagai volume, bukan di-copy ke image
+*.sql
+
+# Loader ionCube platform lain (hanya linux_64 yang dipakai Dockerfile)
+ic_ext/ic_ext_win_64
+ic_ext/ic_ext_macos_arm
+
+# Media besar
+assets/video
+assets/audio
+
+*.pdf

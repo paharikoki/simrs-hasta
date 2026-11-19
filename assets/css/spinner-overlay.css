@@ -1,0 +1,85 @@
+/* Spinner Overlay Bootstrap 4 -- eindraz 15/03/2023 */
+
+.spinner {
+    height: 200px;
+    width: 200px;
+    margin: auto;
+    display: flex;
+    position: absolute;
+    -webkit-animation: rotation .6s infinite linear;
+    -moz-animation: rotation .6s infinite linear;
+    -o-animation: rotation .6s infinite linear;
+    animation: rotation .6s infinite linear;
+    border-left: 20px solid rgba(0, 174, 239, .15);
+    border-right: 20px solid rgba(0, 174, 239, .15);
+    border-bottom: 20px solid rgba(0, 174, 239, .15);
+    border-top: 20px solid rgb(0, 231, 239);
+    border-radius: 100%;
+  }
+  
+  @-webkit-keyframes rotation {
+    from {
+      -webkit-transform: rotate(0deg);
+    }
+    to {
+      -webkit-transform: rotate(359deg);
+    }
+  }
+  
+  @-moz-keyframes rotation {
+    from {
+      -moz-transform: rotate(0deg);
+    }
+    to {
+      -moz-transform: rotate(359deg);
+    }
+  }
+  
+  @-o-keyframes rotation {
+    from {
+      -o-transform: rotate(0deg);
+    }
+    to {
+      -o-transform: rotate(359deg);
+    }
+  }
+  
+  @keyframes rotation {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(359deg);
+    }
+  }
+  
+  #overlay {
+    position: absolute;
+    display: none;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 2;
+    cursor: pointer;
+  }
+
+
+  /* ----- ADD TO JS -----
+  function on() {
+    document.getElementById("overlay").style.display = "flex";
+  }
+  
+  function off() {
+    document.getElementById("overlay").style.display = "none";
+  } 
+  */
+
+/* ----- ADD HTML ------
+  <div id="overlay" onclick="off()">
+  <div class="w-100 d-flex justify-content-center align-items-center">
+    <div class="spinner"></div>
+  </div>
+</div> 
+*/

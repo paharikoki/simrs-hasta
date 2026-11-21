@@ -281,6 +281,16 @@ function initEventHandlers() {
         $('.dd-item').addClass('collapsed');
     });
     
+    // Per-item toggle (delegated)
+    $(document).on('click', '.btnToggle', function(e) {
+        e.stopPropagation();
+        const $btn = $(this);
+        const menuId = $btn.data('id');
+        const $item = $("#menuList .dd-item[data-id='" + menuId + "'"]);
+        const wasCollapsed = $item.hasClass('collapsed');
+        $item.toggleClass('collapsed');
+        $btn.attr('aria-expanded', !wasCollapsed);
+    });
     // Reset modal on close
     $('#modalMenu').on('hidden.bs.modal', function() {
         resetModal();

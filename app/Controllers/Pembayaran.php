@@ -1937,4 +1937,10 @@ class Pembayaran extends SimrsController
 	public function laporan_harian_perpetugas_rajal() { return view($this->vfolder.'laporan/lap_harian_perpetugas_rajal'); }
 	public function laporan_harian_perpetugas_ranap() { return view($this->vfolder.'laporan/lap_harian_perpetugas_ranap'); }
 	//e: laporan harian
+	//s: laporan harian full page
+	public function laporan_harian_rajal_full() { return view($this->vfolder.'laporan/lap_harian_rajal_full'); }
+	public function laporan_harian_ranap_full() { return view($this->vfolder.'laporan/lap_harian_ranap_full'); }
+	public function laporan_harian_perpetugas_rajal_full() { return view($this->vfolder.'laporan/lap_harian_perpetugas_rajal_full'); }
+	public function laporan_harian_perpetugas_ranap_full() { return view($this->vfolder.'laporan/lap_harian_perpetugas_ranap_full'); }
+	//e: laporan harian full page
 }

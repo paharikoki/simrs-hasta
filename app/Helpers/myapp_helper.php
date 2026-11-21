@@ -4,9 +4,9 @@ function specialhtml($string) {
     return trim(htmlspecialchars($string, ENT_QUOTES));
 }
 
-// function html_decode($string) {
-//     return trim(htmlspecialchars_decode($string, ENT_QUOTES));
-// }
+function html_decode($string) {
+    return trim(htmlspecialchars_decode($string, ENT_QUOTES));
+}
 
 function time_elapsed_string($datetime, $full = false) {
     $now = new DateTime;
@@ -213,24 +213,25 @@ function printJSON($v)
     exit;
 }
 
-function enc_dec($type=1,$teks=null) {
+function enc_dec($type = 1, $teks='') {
     $key128 = "abcdef0123456789abcdef0123456789";
     $iv = "1234567891011121";
-    $ciphering = "AES-128-CTR"; 
-    $iv_length = openssl_cipher_iv_length($ciphering); 
-    $options = 0; 
+    $ciphering = "AES-128-CTR";
+    $options = 0;
     $cryption_key = $key128;
-    $encrypted = openssl_encrypt(trim($teks),$ciphering, 
-    $cryption_key , $options, $iv); 
-    $decrypted = openssl_decrypt (trim($teks), $ciphering, 
-                $cryption_key , $options, $iv); 
 
-    if ($type==1) {
-        $output=$encrypted;
-    } else  {
-        $output=$decrypted;
-    }  
-    return $output;              
+    if ($type == 1) {
+        $encrypted = openssl_encrypt(trim($teks), $ciphering, $cryption_key, $options, $iv);
+        $output = strtr($encrypted, '+/', '-_');
+        $output = rtrim($output, '='); 
+    } else {
+        $teks = strtr($teks, '-_', '+/');
+        $mod = strlen($teks) % 4;
+        if ($mod) $teks .= str_repeat('=', 4 - $mod);
+        $output = openssl_decrypt($teks, $ciphering, $cryption_key, $options, $iv);
+    }
+
+    return $output;
 }
 
 // function enc_dec($type = 1, $teks = null) {
@@ -643,6 +644,39 @@ function replace_paragraf($string)
 {
     $string = str_replace(['<p>','</p>'],['','<br>'],$string);
     return $string;
+}
+
+
+function clean_data_attr($text) {
+    $text = html_entity_decode($text, ENT_QUOTES, 'UTF-8');
+    $text = preg_replace('/<br\s*\/?>/i', "\n", $text);
+    $text = strip_tags($text);
+    $text = preg_replace('/\s+/', ' ', $text);
+    return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
+}
+
+
+function image_base64($path)
+{
+    // file_exists() is true for directories too, which makes file_get_contents()
+    // fail with "Is a directory" when the caller passes an empty/missing filename.
+    if (!is_file($path) || !is_readable($path)) {
+        return false;
+    }
+
+    $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+
+    $mimeMap = [
+        'png'  => 'image/png',
+        'jpg'  => 'image/jpeg',
+        'jpeg' => 'image/jpeg',
+        'gif'  => 'image/gif',
+        'webp' => 'image/webp',
+    ];
+
+    $mime = isset($mimeMap[$ext]) ? $mimeMap[$ext] : 'application/octet-stream';
+
+    return 'data:' . $mime . ';base64,' . base64_encode(file_get_contents($path));
 }
 
 

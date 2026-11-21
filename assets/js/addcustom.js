@@ -234,4 +234,9 @@ setInterval(updateJakartaTime, 1000);
         $(".select2").select2();
         $('[data-toggle="popover"]').popover();
     });
-/* })(window, document, jQuery); */
+    // Initialize Treeview for sidebar menu
+    $(function() {
+        $('[data-widget="treeview"]').Treeview();
+    });
+
+ /* })(window, document, jQuery); */

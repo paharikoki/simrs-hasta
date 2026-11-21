@@ -590,60 +590,6 @@ class Manage extends SimrsController
 		return view('manage/menu_view', $data);
 	}
 
-	/*public function menu_content()
-	{
-		$output = '';
-		$judul = '';
-		$qmenu = $this->mapp->selectMenuAll();
-		$output .= ' <p><button class="btn btn-success btn-sm" name="btnexp" id="btnexp">Expand</button> 
-		<button class="btn btn-success btn-sm" name="btncol" id="btncol">Collapse</button></p>
-		<table class="table tree1">
-				   <tr>
-						<td><i class="fa fa-desktop"></i> Root</td><td></td><td></td><td></td>
-					</tr>';
-		foreach ($qmenu->getResult('array') as $row) {
-			if ($row['PARENTID'] != 0) {
-				$addtree = ' treegrid-parent-' . $row['PARENTID'] . '';
-			} else {
-				$addtree = '';
-			}
-
-			$output .= '<tr class="treegrid-' . $row['MENUID'] . '' . $addtree . '">
-						<td>' . $row['NAME'] . '</td>
-						<td>' . $row['SEQ'] . '</td>
-						<td>' . $row['LINKPAGE'] . '</td>
-						<td><a href="?mod=edit&id=' . $row['MENUID'] . '" id="btnedit" class="btn btn-success btn-xs" title="Edit Data"><i class="fa fa-edit"></i></a> 
-						<a href="#" id="btndel" kode1="' . $row['MENUID'] . '" class="btn btn-danger btn-xs" title="Delete"><i class="fa  fa-times"></i></a></td></tr>';
-		}
-		$output .= '</table>	';
-
-		return $output;
-	}
-
-	public function menu_save()
-	{
-		if ($this->request->getPost('save')) {
-			try {
-				$id = trim($this->request->getPost('txtID'));
-				if ($id != '') {
-					$this->mapp->menu_upd($id);
-				} else {
-					$this->mapp->menu_insert();
-				}
-				return $this->response->setJSON(['success' => true, 'message' => 'save data success']);
-			} catch (\Exception $e) {
-				return $this->response->setJSON(['success' => false, 'message' => $e->getMessage()]);
-			}
-		}
-		return $this->response->setJSON(['success' => false, 'message' => 'Invalid request']);
-	}
-
-	public function menu_del()
-	{
-		$id = $this->request->getPost('kode');
-		$this->mapp->menu_del($id);
-	}*/
-
 	public function parseJsonArray($jsonArray, $parentID = 0) {
 
 		$return = array();
@@ -697,24 +643,6 @@ class Manage extends SimrsController
 		$this->recursiveDelete($id);
 		return redirect()->to('/manage/menu');
 	}	
-	public function menu_del()
-	{
-		$menuid = 7;
-		if (session()->get('logged_in') == FALSE && !session()->get('idp')) {
-			return $this->response->setJSON(['success' => false, 'message' => 'Unauthorized']);
-		}
-
-		if (!$this->mapp->have_menu_access(session()->get('levelid'), $menuid)) {
-			return $this->response->setJSON(['success' => false, 'message' => 'Access denied']);
-		}
-
-		$id = $this->request->getPost('kode');
-		if ($id) {
-			$this->recursiveDelete($id);
-			return $this->response->setJSON(['success' => true, 'message' => 'Menu deleted']);
-		}
-		return $this->response->setJSON(['success' => false, 'message' => 'Invalid menu ID']);
-	}
 	//e : menu
 	//s: menu JSON API for drag-drop
 	public function menu_json()

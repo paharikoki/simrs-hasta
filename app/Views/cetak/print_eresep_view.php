@@ -322,11 +322,14 @@ t = setTimeout("self.close()",lama);
        <p class="font10">
          -- Semoga Lekas Sembuh --
        </p>     </td>
-      <td width="50%" valign="top">
+</tr>
+  <tr>
+      <td colspan="2" valign="top">
 	  <?php include APPPATH."Views/cetak/cek_kelengkapan_resep_view.php"; ?>
 	  <br>
-	  ID PASIEN <br><img alt="<?=$idp?>" src="<?=base_url()?>cetak/cetak_barcode?codetype=Code39&size=50&text=<?=$idp?>" width="100" align="left" hspace="3"/> <em>dicetak oleh : <?=session()->get('nama')?> tgl. <?=datenow()?> </em></td>
-    </tr>
+	  ID PASIEN <br><img alt="<?=$idp?>" src="<?=base_url()?>cetak/cetak_barcode?codetype=Code39&size=50&text=<?=$idp?>" width="100" align="left" hspace="3"/> <em>dicetak oleh : <?=session()->get('nama')?> tgl. <?=datenow()?> </em>
+	  </td>
+  </tr>
   </tbody>
 </table>
  </page> 

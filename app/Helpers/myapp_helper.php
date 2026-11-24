@@ -4,10 +4,6 @@ function specialhtml($string) {
     return trim(htmlspecialchars($string, ENT_QUOTES));
 }
 
-function html_decode($string) {
-    return trim(htmlspecialchars_decode($string, ENT_QUOTES));
-}
-
 function time_elapsed_string($datetime, $full = false) {
     $now = new DateTime;
     $ago = new DateTime($datetime);
